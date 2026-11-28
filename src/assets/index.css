@@ -28,32 +28,10 @@
   html.dark {
     color-scheme: dark;
   }
-
-  html.light {
-    color-scheme: light;
-  }
 }
 
 @layer components {
   .mark {
     @apply bg-emerald-100 dark:bg-emerald-900/40 text-emerald-900 dark:text-emerald-200 px-1.5 py-0.5 rounded font-semibold;
   }
-
-  .section-label {
-    @apply text-xs font-bold uppercase tracking-widest text-emerald-600 dark:text-emerald-400 mb-2;
-  }
-
-  .markldown {
-    @apply text-emerald-700 dark:text-emerald-400 font-bold;
-  }
-}
-
-.v-enter-active,
-.v-leave-active {
-  transition: opacity 0.2s ease;
-}
-
-.v-enter-from,
-.v-leave-to {
-  opacity: 0;
 }
