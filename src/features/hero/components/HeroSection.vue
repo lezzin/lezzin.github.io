@@ -1,7 +1,14 @@
 <script setup lang="ts">
-import { ArrowDown } from 'lucide-vue-next'
+import { ArrowDown, Briefcase, MapPin } from 'lucide-vue-next'
 import Button from '../../../components/common/Button.vue'
 import Card from '../../../components/common/Card.vue'
+import { experiences } from '../../../constants/experiences'
+
+const LOCATION = 'Minas Gerais, Brasil'
+
+// Cargo atual = cargo mais recente da primeira experiência
+const currentExperience = experiences[0]!
+const currentPosition = `${currentExperience.roles[0]!.title} · ${currentExperience.company}`
 </script>
 
 <template>
@@ -26,6 +33,17 @@ import Card from '../../../components/common/Card.vue'
           />
         </picture>
       </template>
+
+      <ul class="-mt-3 mb-5 flex flex-col gap-1.5 text-sm text-slate-600 dark:text-slate-300">
+        <li class="flex items-center gap-2">
+          <Briefcase :size="14" aria-hidden="true" class="shrink-0 text-emerald-500" />
+          <span>{{ currentPosition }}</span>
+        </li>
+        <li class="flex items-center gap-2">
+          <MapPin :size="14" aria-hidden="true" class="shrink-0 text-emerald-500" />
+          <span>{{ LOCATION }}</span>
+        </li>
+      </ul>
 
       <p class="text-sm leading-relaxed text-slate-500 dark:text-slate-400">
         Sou desenvolvedor backend com foco em Laravel e NestJS. Trabalho com filas e mensageria

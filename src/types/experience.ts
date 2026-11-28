@@ -1,10 +1,19 @@
 import type { Project } from './project'
 
-export interface Experience {
+export interface ExperienceRole {
   title: string
-  company: string
   period: string
   description: string
   bulletPoints: string[]
+}
+
+/**
+ * Uma experiência agrupa todos os cargos na mesma empresa.
+ * `roles` vai do mais recente para o mais antigo.
+ */
+export interface Experience {
+  company: string
+  location: string
+  roles: ExperienceRole[]
   projects?: Project[]
 }

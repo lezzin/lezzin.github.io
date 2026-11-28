@@ -14,7 +14,6 @@ import { experiences } from '../../../constants/experiences.ts'
         v-for="(experience, index) in experiences"
         :key="`${experience.company}-${index}`"
         :experience="experience"
-        :index="index"
       />
     </div>
   </section>
