@@ -13,8 +13,10 @@ export default defineConfig({
       output: {
         manualChunks(id) {
           if (id.includes('node_modules')) {
-            if (id.includes('vue')) return 'vendor-vue'
+            // lucide-vue-next também contém "vue" no caminho, então precisa vir antes
             if (id.includes('lucide-vue-next')) return 'vendor-icons'
+            if (id.includes('/node_modules/@vue/') || id.includes('/node_modules/vue/'))
+              return 'vendor-vue'
             return 'vendor-libs'
           }
         },
