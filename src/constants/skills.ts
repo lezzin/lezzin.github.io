@@ -4,12 +4,21 @@ import type { SkillCategory } from '../types/skill'
 export const skillCategories: SkillCategory[] = [
   {
     category: 'Frontend',
-    skills: ['Vue.js', 'Vite', 'Tailwind CSS', 'Bootstrap'],
+    skills: ['Vue.js', 'Vite', 'Tailwind CSS', 'Bootstrap', 'Alpine.js', 'Blade', 'jQuery'],
     icon: Monitor,
   },
   {
     category: 'Backend',
-    skills: ['Node.js', 'NestJS', 'Laravel', 'CodeIgniter', 'PHP', 'TypeScript'],
+    skills: [
+      'Node.js',
+      'NestJS',
+      'Laravel',
+      'CodeIgniter',
+      'PHP',
+      'TypeScript',
+      'TypeORM',
+      'Stripe',
+    ],
     icon: Server,
   },
   {
@@ -29,7 +38,15 @@ export const skillCategories: SkillCategory[] = [
   },
   {
     category: 'DevOps e Ferramentas',
-    skills: ['Linux', 'Docker', 'Git e GitHub', 'Azure DevOps', 'Postman / Insomnia'],
+    skills: [
+      'Linux',
+      'Docker',
+      'Supervisor',
+      'Elastic APM',
+      'Git e GitHub',
+      'Azure DevOps',
+      'Postman / Insomnia',
+    ],
     icon: Cloud,
   },
 ]
