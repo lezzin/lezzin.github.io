@@ -6,7 +6,7 @@ import { contactLinks } from '../../../constants/contacts'
 
 <template>
   <section id="contact" class="scroll-mt-20">
-    <Card title="Vamos conversar?" class="mt-6">
+    <Card title="Vamos conversar?" title-tag="h2" class="mt-6">
       <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-6">
         Estou disponível para novos desafios em backend. Se você precisa criar sistemas rápidos e
         confiáveis, fale comigo.

@@ -2,10 +2,13 @@
 withDefaults(
   defineProps<{
     title?: string
+    /** Nível do título; o hero usa h1 e as seções usam h2 */
+    titleTag?: 'h1' | 'h2' | 'h3'
     image?: string
     imagePosition?: 'top' | 'bottom' | 'left' | 'right'
   }>(),
   {
+    titleTag: 'h3',
     imagePosition: 'top',
   }
 )
@@ -37,12 +40,13 @@ withDefaults(
         'order-1': imagePosition === 'bottom' || imagePosition === 'right',
       }"
     >
-      <h3
+      <component
+        :is="titleTag"
         v-if="title"
         class="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100 leading-tight mb-5"
       >
         {{ title }}
-      </h3>
+      </component>
 
       <slot />
     </div>

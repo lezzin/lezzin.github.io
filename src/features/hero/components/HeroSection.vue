@@ -13,7 +13,7 @@ const currentPosition = `${currentExperience.roles[0]!.title} · ${currentExperi
 
 <template>
   <section id="home" class="pt-2 pb-2">
-    <Card title="Leandro Adrian da Silva" image-position="left">
+    <Card title="Leandro Adrian da Silva" title-tag="h1" image-position="left">
       <template #image>
         <picture>
           <source
