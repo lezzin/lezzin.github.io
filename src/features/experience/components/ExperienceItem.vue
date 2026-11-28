@@ -114,7 +114,7 @@ const toggleBulletsText = computed(() =>
             :key="project.name"
             :project="project"
             :index="i"
-            @open="projectModal?.openProject(project, i)"
+            @open="projectModal?.openProject(project)"
           />
         </div>
       </div>

@@ -13,7 +13,7 @@ const props = defineProps<{
 const projectModal = inject(projectModalKey)
 
 const openProject = () => {
-  projectModal?.openProject(props.project, props.index)
+  projectModal?.openProject(props.project)
 }
 </script>
 
