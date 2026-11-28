@@ -4,6 +4,20 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
+    <!-- Aplica o tema antes da primeira pintura para evitar o flash do modo claro.
+         Mesma regra de src/composables/useTheme.ts. -->
+    <script>
+      ;(function () {
+        try {
+          var saved = localStorage.getItem('theme')
+          var dark =
+            saved === 'dark' ||
+            (saved !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches)
+          if (dark) document.documentElement.classList.add('dark')
+        } catch (e) {}
+      })()
+    </script>
+
     <!-- Content Security Policy (Meta alternative for static hosts like GitHub Pages) -->
     <meta
       http-equiv="Content-Security-Policy"
