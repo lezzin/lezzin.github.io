@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import Header from './Header.vue'
+import { contactLinks } from '../../constants/contacts'
 
 const footerText = `© ${new Date().getFullYear().toString()} — Feito com Vue.js e Tailwind CSS`
 const containerClass = 'max-w-5xl mx-auto px-4 sm:px-6 md:px-8'
@@ -16,7 +17,12 @@ const containerClass = 'max-w-5xl mx-auto px-4 sm:px-6 md:px-8'
     </main>
 
     <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
-      <div :class="[containerClass, 'py-6']">
+      <div
+        :class="[
+          containerClass,
+          'py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4',
+        ]"
+      >
         <div>
           <p class="font-handwritten text-xl mb-0.5 text-slate-900 dark:text-slate-100">
             Leandro Adrian da Silva
@@ -25,6 +31,20 @@ const containerClass = 'max-w-5xl mx-auto px-4 sm:px-6 md:px-8'
             {{ footerText }}
           </p>
         </div>
+
+        <ul class="flex items-center gap-1" aria-label="Contatos">
+          <li v-for="contact in contactLinks" :key="contact.name">
+            <a
+              :href="contact.href"
+              target="_blank"
+              rel="noopener noreferrer"
+              :aria-label="contact.ariaLabel"
+              class="flex items-center justify-center size-9 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+            >
+              <component :is="contact.icon" aria-hidden="true" class="size-4" />
+            </a>
+          </li>
+        </ul>
       </div>
     </footer>
   </div>
