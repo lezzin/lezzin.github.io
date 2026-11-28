@@ -1,0 +1,36 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Overview
+
+Personal portfolio (single-page site) built with Vue 3 (`<script setup>` SFCs) + TypeScript + Vite + Tailwind CSS 3. All user-facing content is in Brazilian Portuguese. Deployed to GitHub Pages.
+
+## Commands
+
+- `npm run dev` — Vite dev server
+- `npm run build` — type-check with `vue-tsc -b`, then `vite build` to `dist/`. This is the only correctness check: there are no tests and no linter.
+- `npm run preview` — serve the built `dist/`
+- `npm run format` — Prettier (single quotes, no semicolons, 2 spaces, width 100, trailing commas es5)
+
+Deployment: pushing to `main` triggers `.github/workflows/deploy.yml` (Node 22, `npm ci && npm run build`, upload `dist` to GitHub Pages). There is no manual deploy script.
+
+## Architecture
+
+- **Page composition**: `src/App.vue` renders a fixed list of section components (`Hero`, `Experience`, `Skills`, `Project`, `Contact`) inside `PrimaryLayout`, with a `Divider` between them. To add or reorder a section, edit the `sections` array there. Nav links are anchors defined in `src/constants/nav-items.ts`, which must match the section `id`s. The same list renders inline on desktop and in the hamburger menu (`Header.vue`) below `md`.
+- **Content is data, not markup**: CV content lives in `src/constants/*.ts`, typed by `src/types/*.ts`. An `Experience` is one company: `roles` (newest first) plus `projects`. A card with several roles renders as a timeline, and the card's period is derived from the role periods, so they must keep the `'Mmm AAAA – Mmm AAAA'` format with an en dash. The hero's current position comes from `experiences[0].roles[0]`.
+- **Projects live in one place**: the Projects section flattens `experience.projects` into full cards. Experience cards show only project names that open the modal, so a project is added by adding it to its experience in `src/constants/experiences.ts`.
+- **Contact links** (`src/constants/contacts.ts`) feed both the Contact section and the footer.
+- **Inline markup in content strings**: text fields are rendered through `formatText` (`src/utils/markdown.ts`) via `v-html`. `**text**` becomes bold emerald text and `==text==` becomes a `<mark class="mark">` highlight. No other markdown is supported.
+- **Project modal**: a single `ProjectItemModal` is teleported to `body` from `App.vue`. Components open it via `inject(projectModalKey)` (`src/types/project-modal.ts`) and call `openProject(project)`. The modal moves focus to its close button, traps Tab and restores focus on close.
+- **Theme**: `useTheme` (`src/composables/useTheme.ts`) is module-level shared state that toggles the `dark` class on `<html>`. It follows the OS preference (live) until the visitor clicks the toggle; only then is the choice saved to `localStorage`. An inline script in `index.html` applies the same rule before first paint to avoid a light flash; keep the two in sync. Tailwind uses `darkMode: 'class'`, so styling uses `dark:` variants.
+- **Fonts**: self-hosted via `@fontsource-variable` (Epilogue = `font-sans`, Caveat = `font-handwritten`).
+- **Folders**: `src/components/` holds shared UI (`common/`, `layout/`, `icon/`). `src/features/<section>/` holds section-specific components.
+
+## Gotchas
+
+- `index.html` has a strict Content-Security-Policy meta tag (only `self` plus counter.dev, the cookieless analytics). Google Tag Manager was removed on purpose to avoid needing an LGPD cookie banner; adding a cookie-based tracker means adding consent first. Any new external script, font, image host or API must be added to the CSP.
+- Heading levels: the hero name is the page's only `<h1>`, sections use `<h2>` (`SectionTitle`, or `Card` with `title-tag="h2"`). `Card` defaults to `<h3>`.
+- `vite.config.ts` splits chunks manually into `vendor-vue`, `vendor-icons` (lucide) and `vendor-libs`. The lucide check must come before the vue check, since its path also contains "vue". Recent work has targeted Lighthouse scores, so keep bundle size and asset weight in mind (for example, the profile image is in `public/` as 380/760 webp variants).
+- TypeScript is strict with `noUnusedLocals`/`noUnusedParameters`, so unused imports fail the build. The `lib` target predates ES2022, so methods like `Array.prototype.at` don't type-check.
+- `public/og-image.png` (1200×630) is the social preview. Its text (name, role, stack) is baked into the image, so regenerate it if those change. `index.html` also holds a JSON-LD `Person` block with the job title, employer and profile links, and `public/sitemap.xml` has a `lastmod` date.
