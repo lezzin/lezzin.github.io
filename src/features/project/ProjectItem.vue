@@ -7,7 +7,6 @@ import { formatText } from '../../utils/markdown'
 
 const props = defineProps<{
   project: Project
-  index: number
 }>()
 
 const projectModal = inject(projectModalKey)
@@ -18,18 +17,22 @@ const openProject = () => {
 </script>
 
 <template>
-  <button
-    type="button"
-    class="group flex w-full flex-col rounded-xl border border-slate-200 bg-white p-5 text-left transition-all duration-200 hover:border-emerald-300 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 dark:border-slate-700 dark:bg-slate-800/50 dark:hover:border-emerald-700 dark:focus-visible:ring-offset-slate-900"
-    :aria-labelledby="`project-card-heading-${index}`"
-    @click="openProject"
+  <article
+    class="group relative flex w-full flex-col rounded-xl border border-slate-200 bg-white p-5 text-left transition-all duration-200 hover:border-emerald-300 hover:shadow-md has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-emerald-500 has-[:focus-visible]:ring-offset-2 dark:border-slate-700 dark:bg-slate-800/50 dark:hover:border-emerald-700 dark:has-[:focus-visible]:ring-offset-slate-900"
   >
     <div class="mb-3 flex w-full items-start justify-between gap-3">
       <h3
-        :id="`project-card-heading-${index}`"
         class="text-sm font-bold text-slate-900 transition-colors group-hover:text-emerald-600 dark:text-slate-100 dark:group-hover:text-emerald-400"
       >
-        {{ project.name }}
+        <!-- O ::after estica o botão sobre o card inteiro, mantendo o título fora do botão -->
+        <button
+          type="button"
+          class="text-left focus-visible:outline-none after:absolute after:inset-0 after:rounded-xl after:content-['']"
+          :aria-label="`Ler estudo de caso: ${project.name}`"
+          @click="openProject"
+        >
+          {{ project.name }}
+        </button>
       </h3>
 
       <ArrowUpRight
@@ -40,35 +43,9 @@ const openProject = () => {
     </div>
 
     <p
-      class="mb-4 w-full text-xs leading-relaxed text-slate-500 dark:text-slate-400"
+      class="mb-4 w-full text-sm leading-relaxed text-slate-600 dark:text-slate-400"
       v-html="formatText(project.summary)"
     />
-
-    <div class="mb-3 w-full">
-      <span
-        class="text-[10px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400"
-      >
-        Problema
-      </span>
-
-      <p
-        class="mt-1 line-clamp-2 text-xs leading-relaxed text-slate-600 dark:text-slate-300"
-        v-html="formatText(project.problem)"
-      />
-    </div>
-
-    <div class="mb-4 w-full">
-      <span
-        class="text-[10px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400"
-      >
-        Resultado
-      </span>
-
-      <p
-        class="mt-1 line-clamp-2 text-xs leading-relaxed text-slate-600 dark:text-slate-300"
-        v-html="formatText(project.outcome)"
-      />
-    </div>
 
     <div class="mt-auto w-full border-t border-slate-100 pt-3 dark:border-slate-700/70">
       <div class="flex flex-wrap items-center gap-1.5">
@@ -97,5 +74,5 @@ const openProject = () => {
         </span>
       </div>
     </div>
-  </button>
+  </article>
 </template>
