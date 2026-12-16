@@ -10,9 +10,21 @@ const containerClass = 'max-w-5xl mx-auto px-4 sm:px-6 md:px-8'
   <div
     class="relative min-h-screen bg-slate-50 dark:bg-slate-950 selection:bg-emerald-100 dark:selection:bg-emerald-900/60"
   >
+    <!-- Primeiro item do Tab: pula o cabeçalho fixo e a navegação -->
+    <a
+      href="#conteudo"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-emerald-700 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-emerald-300"
+    >
+      Pular para o conteúdo
+    </a>
+
     <Header :container-class="containerClass" />
 
-    <main :class="[containerClass, 'pt-28 pb-24 space-y-6']">
+    <main
+      id="conteudo"
+      tabindex="-1"
+      :class="[containerClass, 'pt-28 pb-24 space-y-6 focus:outline-none']"
+    >
       <slot />
     </main>
 
