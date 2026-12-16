@@ -9,7 +9,7 @@ Personal portfolio (single-page site) built with Vue 3 (`<script setup>` SFCs) +
 ## Commands
 
 - `npm run dev` — Vite dev server
-- `npm run build` — type-check with `vue-tsc -b`, then `vite build` to `dist/`. This is the only correctness check: there are no tests and no linter.
+- `npm run build` — type-check with `vue-tsc -b`, `vite build` to `dist/`, an SSR build of `src/entry-server.ts` to `dist-ssr/`, then `scripts/prerender.mjs` renders the app into `dist/index.html` (see Prerendering). This is the only correctness check: there are no tests and no linter.
 - `npm run preview` — serve the built `dist/`
 - `npm run format` — Prettier (single quotes, no semicolons, 2 spaces, width 100, trailing commas es5)
 
@@ -26,6 +26,14 @@ Deployment: pushing to `main` triggers `.github/workflows/deploy.yml` (Node 22, 
 - **Theme**: `useTheme` (`src/composables/useTheme.ts`) is module-level shared state that toggles the `dark` class on `<html>`. It follows the OS preference (live) until the visitor clicks the toggle; only then is the choice saved to `localStorage`. An inline script in `index.html` applies the same rule before first paint to avoid a light flash; keep the two in sync, including the shared `localStorage` key `'theme'`. Tailwind uses `darkMode: 'class'`, so styling uses `dark:` variants.
 - **Fonts**: Epilogue (`font-sans`) comes from `@fontsource-variable/epilogue`. Caveat (`font-handwritten`) is a 6.5 KB subset in `src/assets/fonts/caveat-subset.woff2` (weight 400, only the glyphs of "L.Adrian" and "Leandro Adrian da Silva"), declared in `src/assets/index.css`. New `font-handwritten` text with other characters falls back to the system cursive font, so regenerate the subset from the full Caveat with fonttools (`varLib.instancer` to wght=400, then `pyftsubset --text=... --flavor=woff2`).
 - **Folders**: `src/components/` holds shared UI (`common/`, `layout/`, `icon/`). `src/features/<section>/` holds section-specific components.
+
+## Prerendering
+
+The site is prerendered at build time with `vue/server-renderer` (no SSG library): `scripts/prerender.mjs` replaces the `<!--app-html-->` placeholder inside `#app` in `dist/index.html` and deletes `dist-ssr/`. In the browser, `src/main.ts` hydrates with `createSSRApp` when `#app` has content and mounts with `createApp` when it doesn't (dev server). Rules that keep this working:
+
+- Every component module and `setup` also runs in Node during the build, so `window`, `document`, `localStorage` and `matchMedia` belong in `onMounted`, event handlers or an `isBrowser` guard (see `useTheme`, `Header.vue`).
+- The first client render must match the server HTML, or Vue logs "Hydration completed but contains mismatches" and attributes can stay stale. Anything that depends on the visitor (theme, URL hash, storage) has to apply after mount: `ThemeToggle` picks its icon with `dark:` classes and sets its label only after `onMounted`, and `App.vue` renders the modal's `Teleport` only after mount.
+- Prerendering bakes in build-time values. The footer year uses `__BUILD_YEAR__` (a Vite `define`, the same in both builds) and switches to the current year after mount; use the same pattern for anything else time-dependent.
 
 ## Gotchas
 
