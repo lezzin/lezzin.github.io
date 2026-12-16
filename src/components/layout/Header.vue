@@ -22,20 +22,22 @@ const onKeydown = (e: KeyboardEvent) => {
   }
 }
 
-// Fecha o menu se a tela crescer para o layout com navegação inline
-const desktopQuery = window.matchMedia('(min-width: 768px)')
+// Fecha o menu se a tela crescer para o layout com navegação inline.
+// Criado no onMounted porque o pré-render (Node) não tem window.
+let desktopQuery: MediaQueryList | null = null
 const onBreakpointChange = (e: MediaQueryListEvent) => {
   if (e.matches) closeMenu()
 }
 
 onMounted(() => {
   window.addEventListener('keydown', onKeydown)
+  desktopQuery = window.matchMedia('(min-width: 768px)')
   desktopQuery.addEventListener('change', onBreakpointChange)
 })
 
 onBeforeUnmount(() => {
   window.removeEventListener('keydown', onKeydown)
-  desktopQuery.removeEventListener('change', onBreakpointChange)
+  desktopQuery?.removeEventListener('change', onBreakpointChange)
 })
 </script>
 

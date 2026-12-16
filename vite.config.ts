@@ -28,6 +28,9 @@ function cspInlineScriptHashes(): Plugin {
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [vue(), cspInlineScriptHashes()],
+  define: {
+    __BUILD_YEAR__: JSON.stringify(new Date().getFullYear()),
+  },
   build: {
     target: 'es2022',
     cssCodeSplit: true,

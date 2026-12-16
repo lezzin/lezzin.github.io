@@ -54,7 +54,11 @@ const closeProject = () => {
   else history.replaceState(null, '', window.location.pathname + window.location.search)
 }
 
+// O modal só existe no navegador: fora do HTML pré-renderizado, sem Teleport para hidratar
+const hydrated = ref(false)
+
 onMounted(() => {
+  hydrated.value = true
   syncFromHash()
   // O "voltar"/"avançar" do navegador abre e fecha o modal
   window.addEventListener('popstate', syncFromHash)
@@ -73,7 +77,7 @@ provide(projectModalKey, { openProject })
     </template>
   </PrimaryLayout>
 
-  <Teleport to="body">
+  <Teleport v-if="hydrated" to="body">
     <ProjectItemModal :project="selectedProject" :open="!!selectedProject" @close="closeProject" />
   </Teleport>
 </template>

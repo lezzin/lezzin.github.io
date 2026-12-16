@@ -1,8 +1,13 @@
 <script setup lang="ts">
+import { computed, onMounted, ref } from 'vue'
 import Header from './Header.vue'
 import { contactLinks } from '../../constants/contacts'
 
-const footerText = `© ${new Date().getFullYear().toString()} — Feito com Vue.js e Tailwind CSS`
+// O ano do build vai no HTML pré-renderizado e no primeiro render do navegador (iguais, sem
+// erro de hidratação); depois de montar, vira o ano atual caso o último deploy seja de outro ano.
+const year = ref(__BUILD_YEAR__)
+onMounted(() => (year.value = new Date().getFullYear()))
+const footerText = computed(() => `© ${year.value} — Feito com Vue.js e Tailwind CSS`)
 const containerClass = 'max-w-5xl mx-auto px-4 sm:px-6 md:px-8'
 </script>
 
