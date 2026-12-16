@@ -8,8 +8,8 @@ import { contactLinks } from '../../../constants/contacts'
   <section id="contact" class="scroll-mt-20">
     <Card title="Vamos conversar?" title-tag="h2" class="mt-6">
       <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-6">
-        Estou disponível para novos desafios em backend. Se você precisa criar sistemas rápidos e
-        confiáveis, fale comigo.
+        Estou aberto a conversas sobre backend, projetos e oportunidades. Se você precisa de
+        sistemas rápidos e confiáveis, fale comigo.
       </p>
 
       <div class="flex flex-wrap gap-2">

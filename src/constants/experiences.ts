@@ -50,6 +50,10 @@ export const experiences: Experience[] = [
           '**Confiável:** novas tentativas automáticas, sem envios duplicados.',
         ],
         outcome: 'Dezenas de milhares de faturas por dia, sem intervenção manual.',
+        metrics: [
+          { value: '10 mil+', label: 'faturas enviadas por dia' },
+          { value: '4', label: 'canais: e-mail, push, SMS e WhatsApp' },
+        ],
         technologies: ['Laravel 11', 'PostgreSQL', 'RabbitMQ', 'Redis', 'MinIO', 'Firebase'],
       },
       {
@@ -62,7 +66,10 @@ export const experiences: Experience[] = [
           '**Controle:** progresso, cancelamento e detecção de travamentos.',
         ],
         outcome: 'De dezenas de minutos para segundos, sem travar a tela.',
-        metrics: [{ value: '14', label: 'relatórios com fila dedicada' }],
+        metrics: [
+          { value: 'Minutos → segundos', label: 'tempo de geração dos relatórios' },
+          { value: '14', label: 'relatórios com fila dedicada' },
+        ],
         technologies: ['Laravel 12', 'PostgreSQL', 'Redis', 'MinIO', 'Supervisor', 'Docker'],
       },
       {
@@ -75,13 +82,16 @@ export const experiences: Experience[] = [
           '**Fallback:** SMS automático quando o WhatsApp falha.',
         ],
         outcome: 'Canal único, com dezenas de milhares de envios por dia.',
-        metrics: [{ value: '7', label: 'motivos de envio' }],
+        metrics: [
+          { value: '10 mil+', label: 'envios por dia' },
+          { value: '0', label: 'deploys para alterar um template' },
+        ],
         technologies: ['NestJS', 'TypeScript', 'TypeORM', 'Redis', 'API OMNE'],
       },
     ],
   },
   {
-    company: 'Autônomo',
+    company: 'Franquias Panda',
     location: 'Remoto',
     roles: [
       {
@@ -105,12 +115,13 @@ export const experiences: Experience[] = [
           '**Central do franqueado:** conteúdos, materiais, relatórios e ferramentas.',
         ],
         outcome: 'Desenvolvido sozinho e validado com o cliente, do requisito ao deploy.',
+        url: 'https://playpanda.com.br',
         technologies: ['Laravel 13', 'PHP 8.4', 'MySQL', 'Blade', 'Tailwind CSS', 'Alpine.js'],
       },
     ],
   },
   {
-    company: 'Autônomo',
+    company: 'Erupção das Letras',
     location: 'Remoto',
     roles: [
       {
@@ -135,6 +146,7 @@ export const experiences: Experience[] = [
           '**Comunidade:** feed, seguidores, notificações e moderação.',
         ],
         outcome: 'Entregue e validado com o cliente, com vendas, doações e reembolsos.',
+        url: 'https://erupcaodasletras.com.br',
         technologies: ['CodeIgniter 4', 'PHP', 'MySQL', 'jQuery', 'Stripe Connect'],
       },
     ],
