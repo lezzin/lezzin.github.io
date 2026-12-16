@@ -3,21 +3,23 @@ import { computed, inject } from 'vue'
 import type { Experience } from '../../../types/experience'
 import { projectModalKey } from '../../../types/project-modal'
 import ExperienceRoleItem from './ExperienceRoleItem.vue'
-import { groupRolePeriods } from '../../../utils/period'
+import { groupRolePeriods, isOngoing } from '../../../utils/period'
+import { useContent } from '../../../i18n'
 
 const props = defineProps<{
   experience: Experience
 }>()
 
 const projectModal = inject(projectModalKey)
+const { ui } = useContent()
 
 const rolePeriods = computed(() => groupRolePeriods(props.experience.roles))
-const isCurrent = computed(() => props.experience.roles[0]!.period.endsWith('Atual'))
+const isCurrent = computed(() => isOngoing(props.experience.roles[0]!.period))
 const hasManyRoles = computed(() => props.experience.roles.length > 1)
 
 const subtitle = computed(() =>
   props.experience.freelance
-    ? `Freelance · ${props.experience.location}`
+    ? `${ui.experience.freelance} · ${props.experience.location}`
     : props.experience.location
 )
 </script>
@@ -53,13 +55,13 @@ const subtitle = computed(() =>
       v-if="experience.projects?.length"
       class="mt-6 flex flex-wrap items-baseline gap-x-3 gap-y-2"
     >
-      <span class="label">Projetos</span>
+      <span class="label">{{ ui.experience.projects }}</span>
       <button
         v-for="project in experience.projects"
         :key="project.name"
         type="button"
         class="text-sm font-medium text-accent-ink underline decoration-accent/40 underline-offset-4 transition-colors hover:decoration-accent"
-        :aria-label="`Ler estudo de caso: ${project.name}`"
+        :aria-label="ui.projects.readCaseStudy(project.name)"
         @click="projectModal?.openProject(project)"
       >
         {{ project.name }}

@@ -27,15 +27,17 @@ npm run format    # Prettier
 
 O texto do site fica em arquivos de dados, não nos componentes:
 
-| Conteúdo                                                  | Arquivo                        |
-| --------------------------------------------------------- | ------------------------------ |
-| Nome, cidade, e-mail, frase do topo, texto "Sobre", stack | `src/constants/profile.ts`     |
-| Experiências, cargos e projetos                           | `src/constants/experiences.ts` |
-| Habilidades                                               | `src/constants/skills.ts`      |
-| Links de contato                                          | `src/constants/contacts.ts`    |
-| Seções: ordem, menu e títulos                             | `src/constants/sections.ts`    |
+| Conteúdo                                                  | Arquivo                            |
+| --------------------------------------------------------- | ---------------------------------- |
+| Nome, cidade, e-mail, frase do topo, texto "Sobre", stack | `src/constants/profile.ts`         |
+| Experiências, cargos e projetos                           | `src/constants/experiences.ts`     |
+| Habilidades                                               | `src/constants/skills.ts`          |
+| Links de contato                                          | `src/constants/contacts.ts`        |
+| Seções: ordem, menu e títulos                             | `src/constants/sections.ts`        |
+| Textos da interface e metadados de cada idioma            | `src/i18n/pt.ts`, `src/i18n/en.ts` |
 
 - Cada experiência agrupa os cargos na mesma empresa (`roles`, do mais recente para o mais antigo) e os projetos feitos nela. A seção Projetos lista todos os projetos automaticamente.
+- O site tem duas versões: português em `/` e inglês em `/en/`. O conteúdo em inglês fica em `src/constants/en/`, com a mesma estrutura; qualquer mudança de conteúdo deve ser feita nos dois idiomas.
 - Nos textos, `**texto**` vira negrito e `==texto==` vira marca-texto.
 - Cores, tipografia e espaçamentos seguem um design system: as cores são tokens (variáveis CSS para tema claro e escuro) definidos em `src/assets/index.css` e expostos ao Tailwind em `tailwind.config.js`.
 

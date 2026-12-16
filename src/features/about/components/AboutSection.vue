@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import PageSection from '../../../components/layout/PageSection.vue'
-import { profile } from '../../../constants/profile'
+import { useContent } from '../../../i18n'
 import { formatText } from '../../../utils/markdown'
 
+const { profile } = useContent()
 const [lead, ...paragraphs] = profile.about
 </script>
 

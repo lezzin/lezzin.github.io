@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { sections } from '../../constants/sections'
+import { useContent } from '../../i18n'
 import { useActiveSection } from '../../composables/useActiveSection'
 
 withDefaults(
@@ -15,11 +15,12 @@ const emit = defineEmits<{
   (e: 'navigate'): void
 }>()
 
+const { sections, ui } = useContent()
 const activeId = useActiveSection()
 </script>
 
 <template>
-  <nav aria-label="Navegação principal">
+  <nav :aria-label="ui.mainNav">
     <ul class="flex" :class="orientation === 'vertical' ? 'flex-col gap-1' : 'items-center gap-1'">
       <li v-for="section in sections" :key="section.id">
         <a

@@ -1,13 +1,15 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
 import Header from './Header.vue'
-import { profile } from '../../constants/profile'
+import { useContent } from '../../i18n'
+
+const { profile, ui } = useContent()
 
 // O ano do build vai no HTML pré-renderizado e no primeiro render do navegador (iguais, sem
 // erro de hidratação); depois de montar, vira o ano atual caso o último deploy seja de outro ano.
 const year = ref(__BUILD_YEAR__)
 onMounted(() => (year.value = new Date().getFullYear()))
-const footerText = computed(() => `© ${year.value} · Feito com Vue.js e Tailwind CSS`)
+const footerText = computed(() => `© ${year.value} · ${ui.footer}`)
 </script>
 
 <template>
@@ -16,7 +18,7 @@ const footerText = computed(() => `© ${year.value} · Feito com Vue.js e Tailwi
       href="#conteudo"
       class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-accent-fg focus:shadow-lg"
     >
-      Pular para o conteúdo
+      {{ ui.skipToContent }}
     </a>
 
     <Header />

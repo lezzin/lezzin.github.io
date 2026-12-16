@@ -2,8 +2,10 @@
 import { computed, onMounted, ref } from 'vue'
 import { Moon, Sun } from 'lucide-vue-next'
 import { useTheme } from '../../composables/useTheme'
+import { useContent } from '../../i18n'
 
 const { theme, toggleTheme } = useTheme()
+const { ui } = useContent()
 
 // O pré-render não sabe o tema do visitante: até hidratar, o ícone segue a classe .dark e o
 // rótulo fica neutro, para o HTML do servidor e o primeiro render no navegador serem iguais.
@@ -11,8 +13,8 @@ const hydrated = ref(false)
 onMounted(() => (hydrated.value = true))
 
 const label = computed(() => {
-  if (!hydrated.value) return 'Alternar tema'
-  return theme.value === 'light' ? 'Ativar modo escuro' : 'Ativar modo claro'
+  if (!hydrated.value) return ui.toggleTheme
+  return theme.value === 'light' ? ui.enableDark : ui.enableLight
 })
 </script>
 

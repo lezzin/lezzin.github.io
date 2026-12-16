@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import PageSection from '../../../components/layout/PageSection.vue'
 import ExperienceItem from './ExperienceItem.vue'
-import { experiences } from '../../../constants/experiences'
+import { useContent } from '../../../i18n'
+
+const { experiences } = useContent()
 </script>
 
 <template>

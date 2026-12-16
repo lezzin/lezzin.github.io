@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { ExperienceRole } from '../../../types/experience'
 import { formatText } from '../../../utils/markdown'
+import { useContent } from '../../../i18n'
 
 defineProps<{
   role: ExperienceRole
@@ -9,6 +10,8 @@ defineProps<{
   /** Com um cargo só, o período já aparece no topo da empresa */
   showPeriod?: boolean
 }>()
+
+const { ui } = useContent()
 </script>
 
 <template>
@@ -16,7 +19,7 @@ defineProps<{
     <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
       <h4 class="font-medium">
         {{ role.title }}
-        <span v-if="returned" class="tag ml-1.5 align-middle">retorno</span>
+        <span v-if="returned" class="tag ml-1.5 align-middle">{{ ui.experience.returned }}</span>
       </h4>
       <p v-if="showPeriod" class="font-mono text-xs text-fg-subtle">{{ role.period }}</p>
     </div>

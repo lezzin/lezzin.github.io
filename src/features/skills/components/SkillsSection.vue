@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import PageSection from '../../../components/layout/PageSection.vue'
-import { skillCategories } from '../../../constants/skills'
+import { useContent } from '../../../i18n'
+
+const { skills: skillCategories } = useContent()
 </script>
 
 <template>

@@ -5,6 +5,7 @@ import type { Project } from '../../types/project'
 import { projectModalKey } from '../../types/project-modal'
 import { formatText } from '../../utils/markdown'
 import { displayHost } from '../../utils/url'
+import { useContent } from '../../i18n'
 
 const props = defineProps<{
   project: Project
@@ -13,6 +14,7 @@ const props = defineProps<{
 }>()
 
 const projectModal = inject(projectModalKey)
+const { ui } = useContent()
 
 const openProject = () => {
   projectModal?.openProject(props.project)
@@ -39,7 +41,7 @@ const paddedNumber = computed(() => String(props.number).padStart(2, '0'))
         <button
           type="button"
           class="text-left after:absolute after:inset-0 after:rounded-lg after:content-[''] focus-visible:outline-none"
-          :aria-label="`Ler estudo de caso: ${project.name}`"
+          :aria-label="ui.projects.readCaseStudy(project.name)"
           @click="openProject"
         >
           {{ project.name }}
@@ -52,12 +54,12 @@ const paddedNumber = computed(() => String(props.number).padStart(2, '0'))
       />
 
       <p class="mt-3 text-pretty text-[15px] leading-relaxed text-fg-muted">
-        <span class="font-medium text-fg">Desafio:</span>{{ ' '
-        }}<span v-html="formatText(project.problem)" />
+        <span class="font-medium text-fg">{{ ui.projects.challenge }}</span
+        >{{ ' ' }}<span v-html="formatText(project.problem)" />
       </p>
 
       <div class="mt-4 flex flex-wrap items-center gap-1.5">
-        <span class="sr-only">Tecnologias:</span>
+        <span class="sr-only">{{ ui.projects.technologies }}</span>
         <span v-for="technology in project.technologies" :key="technology" class="tag">
           {{ technology }}
         </span>
@@ -69,7 +71,7 @@ const paddedNumber = computed(() => String(props.number).padStart(2, '0'))
           target="_blank"
           rel="noopener noreferrer"
           class="relative z-10 ml-2 text-sm font-medium text-accent-ink underline-offset-4 hover:underline"
-          :aria-label="`Abrir site do projeto ${project.name} (${displayHost(project.url)})`"
+          :aria-label="ui.projects.openSite(project.name, displayHost(project.url))"
         >
           {{ displayHost(project.url) }} ↗
         </a>

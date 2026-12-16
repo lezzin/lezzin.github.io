@@ -1,11 +1,44 @@
 import type { ExperienceRole } from '../types/experience'
 
-const MONTHS = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez']
+const MONTHS_PT = [
+  'Jan',
+  'Fev',
+  'Mar',
+  'Abr',
+  'Mai',
+  'Jun',
+  'Jul',
+  'Ago',
+  'Set',
+  'Out',
+  'Nov',
+  'Dez',
+]
+const MONTHS_EN = [
+  'Jan',
+  'Feb',
+  'Mar',
+  'Apr',
+  'May',
+  'Jun',
+  'Jul',
+  'Aug',
+  'Sep',
+  'Oct',
+  'Nov',
+  'Dec',
+]
+const ONGOING = ['Atual', 'Present']
+
+export function isOngoing(period: string): boolean {
+  return ONGOING.some((word) => period.endsWith(word))
+}
 
 function toMonthIndex(value: string): number {
-  if (value === 'Atual') return Infinity
+  if (ONGOING.includes(value)) return Infinity
   const [month, year] = value.split(' ')
-  return Number(year) * 12 + MONTHS.indexOf(month!)
+  const index = MONTHS_PT.includes(month!) ? MONTHS_PT.indexOf(month!) : MONTHS_EN.indexOf(month!)
+  return Number(year) * 12 + index
 }
 
 export interface PeriodSegment {

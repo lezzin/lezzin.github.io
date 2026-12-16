@@ -3,8 +3,9 @@ import { onBeforeUnmount, ref } from 'vue'
 import { ArrowUpRight } from 'lucide-vue-next'
 import PageSection from '../../../components/layout/PageSection.vue'
 import Button from '../../../components/common/Button.vue'
-import { contactLinks } from '../../../constants/contacts'
-import { profile } from '../../../constants/profile'
+import { useContent } from '../../../i18n'
+
+const { contacts: contactLinks, profile, ui } = useContent()
 
 const otherLinks = contactLinks.filter((contact) => contact.id !== 'email')
 
@@ -29,11 +30,10 @@ onBeforeUnmount(() => clearTimeout(resetTimer))
 <template>
   <PageSection id="contact">
     <p class="text-pretty text-xl leading-relaxed sm:text-[1.375rem]">
-      Estou aberto a conversas sobre backend, projetos e oportunidades. Se você precisa de sistemas
-      rápidos e confiáveis, fale comigo.
+      {{ ui.contact.intro }}
     </p>
 
-    <p class="label mt-10">E-mail</p>
+    <p class="label mt-10">{{ ui.contact.email }}</p>
     <div class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-3">
       <a
         :href="`mailto:${profile.email}`"
@@ -42,12 +42,14 @@ onBeforeUnmount(() => clearTimeout(resetTimer))
         {{ profile.email }}
       </a>
       <Button variant="secondary" size="sm" @click="copyEmail">
-        {{ copied ? 'Copiado' : 'Copiar' }}
+        {{ copied ? ui.contact.copied : ui.contact.copy }}
       </Button>
-      <span class="sr-only" aria-live="polite">{{ copied ? 'E-mail copiado' : '' }}</span>
+      <span class="sr-only" aria-live="polite">{{
+        copied ? ui.contact.copiedAnnouncement : ''
+      }}</span>
     </div>
 
-    <ul class="mt-8 divide-y divide-line" aria-label="Outros contatos">
+    <ul class="mt-8 divide-y divide-line" :aria-label="ui.contact.otherContacts">
       <li v-for="contact in otherLinks" :key="contact.id">
         <a
           :href="contact.href"

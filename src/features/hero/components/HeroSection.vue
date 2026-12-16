@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { ArrowDown } from 'lucide-vue-next'
 import Button from '../../../components/common/Button.vue'
-import { experiences } from '../../../constants/experiences'
-import { profile } from '../../../constants/profile'
+import { useContent } from '../../../i18n'
+
+const { experiences, profile, ui } = useContent()
 
 const currentExperience = experiences[0]!
 const currentRole = currentExperience.roles[0]!.title
@@ -22,7 +23,7 @@ const PHOTO_SIZES = '96px'
         />
         <img
           src="/profile-380.webp"
-          :alt="`Foto de ${profile.name}`"
+          :alt="ui.hero.photoAlt(profile.name)"
           width="96"
           height="96"
           loading="eager"
@@ -58,16 +59,16 @@ const PHOTO_SIZES = '96px'
 
     <div class="mt-10 flex animate-enter flex-wrap gap-3 [animation-delay:240ms]">
       <Button href="#projects">
-        Ver projetos
+        {{ ui.hero.viewProjects }}
         <ArrowDown :size="16" aria-hidden="true" />
       </Button>
-      <Button href="#contact" variant="secondary">Entrar em contato</Button>
+      <Button href="#contact" variant="secondary">{{ ui.hero.contact }}</Button>
     </div>
 
     <dl
       class="mt-14 grid animate-enter gap-3 [animation-delay:320ms] sm:grid-cols-[6rem_minmax(0,1fr)] sm:items-baseline"
     >
-      <dt class="label">Stack</dt>
+      <dt class="label">{{ ui.hero.stack }}</dt>
       <dd>
         <ul class="flex flex-wrap gap-1.5">
           <li v-for="technology in profile.coreStack" :key="technology" class="tag">

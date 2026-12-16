@@ -8,8 +8,7 @@ import ProjectSection from './features/project/ProjectSection.vue'
 import SkillsSection from './features/skills/components/SkillsSection.vue'
 import ContactSection from './features/contact/components/ContactSection.vue'
 import ProjectItemModal from './features/project/common/ProjectItemModal.vue'
-import { sections } from './constants/sections'
-import { experiences } from './constants/experiences'
+import { useContent } from './i18n'
 import type { Project } from './types/project'
 import type { SectionId } from './types/section'
 import { projectModalKey } from './types/project-modal'
@@ -23,10 +22,12 @@ const sectionComponents: Record<SectionId, Component> = {
   contact: ContactSection,
 }
 
+const { experiences, sections, ui } = useContent()
+
 const selectedProject = ref<Project | null>(null)
 
 // O slug vem do nome do projeto: renomear um projeto quebra os links já compartilhados
-const HASH_PREFIX = '#projeto/'
+const HASH_PREFIX = ui.caseStudyHash
 const projects = experiences.flatMap((experience) => experience.projects ?? [])
 const projectHash = (project: Project) => `${HASH_PREFIX}${slugify(project.name)}`
 

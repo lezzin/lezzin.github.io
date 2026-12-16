@@ -1,11 +1,13 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { sections } from '../../constants/sections'
+import { useContent } from '../../i18n'
 import type { SectionId } from '../../types/section'
 
 const props = defineProps<{
   id: SectionId
 }>()
+
+const { sections } = useContent()
 
 const index = computed(() => sections.findIndex((section) => section.id === props.id))
 const number = computed(() => String(index.value + 1).padStart(2, '0'))

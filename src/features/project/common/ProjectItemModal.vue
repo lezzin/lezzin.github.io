@@ -5,6 +5,7 @@ import Button from '../../../components/common/Button.vue'
 import { formatText } from '../../../utils/markdown'
 import { displayHost } from '../../../utils/url'
 import type { Project } from '../../../types/project'
+import { useContent } from '../../../i18n'
 
 const props = defineProps<{
   open: boolean
@@ -14,6 +15,8 @@ const props = defineProps<{
 const emit = defineEmits<{
   (e: 'close'): void
 }>()
+
+const { ui } = useContent()
 
 const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
 
@@ -88,7 +91,7 @@ onBeforeUnmount(() => {
           class="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-line bg-surface px-6 py-4"
         >
           <div>
-            <p class="label">Estudo de caso</p>
+            <p class="label">{{ ui.modal.caseStudy }}</p>
             <h2 id="project-modal-title" class="mt-1 text-xl font-semibold tracking-tight">
               {{ project.name }}
             </h2>
@@ -97,7 +100,7 @@ onBeforeUnmount(() => {
           <button
             ref="closeButtonRef"
             type="button"
-            aria-label="Fechar"
+            :aria-label="ui.modal.close"
             class="-mr-2 flex size-9 shrink-0 items-center justify-center rounded-md text-fg-muted transition-colors duration-200 hover:bg-subtle hover:text-fg active:scale-95"
             @click="close"
           >
@@ -107,17 +110,17 @@ onBeforeUnmount(() => {
 
         <div class="space-y-7 px-6 py-7">
           <section>
-            <h3 class="modal-heading">Contexto</h3>
+            <h3 class="modal-heading">{{ ui.modal.context }}</h3>
             <p class="modal-text" v-html="formatText(project.summary)" />
           </section>
 
           <section>
-            <h3 class="modal-heading">Desafio</h3>
+            <h3 class="modal-heading">{{ ui.modal.challenge }}</h3>
             <p class="modal-text" v-html="formatText(project.problem)" />
           </section>
 
           <section>
-            <h3 class="modal-heading">Solução</h3>
+            <h3 class="modal-heading">{{ ui.modal.solution }}</h3>
             <ul class="modal-text space-y-2">
               <li
                 v-for="(item, index) in project.solution"
@@ -129,7 +132,7 @@ onBeforeUnmount(() => {
           </section>
 
           <section>
-            <h3 class="modal-heading">Resultado</h3>
+            <h3 class="modal-heading">{{ ui.modal.result }}</h3>
             <!-- dt antes de dd é a ordem válida; o flex-col-reverse só inverte a exibição -->
             <dl v-if="project.metrics?.length" class="mb-4 grid gap-2 sm:grid-cols-2">
               <div
@@ -145,7 +148,7 @@ onBeforeUnmount(() => {
           </section>
 
           <section>
-            <h3 class="modal-heading">Tecnologias</h3>
+            <h3 class="modal-heading">{{ ui.modal.technologies }}</h3>
             <ul class="flex flex-wrap gap-1.5">
               <li v-for="technology in project.technologies" :key="technology" class="tag">
                 {{ technology }}
@@ -160,7 +163,7 @@ onBeforeUnmount(() => {
             target="_blank"
             rel="noopener noreferrer"
           >
-            Visitar {{ displayHost(project.url) }} ↗
+            {{ ui.modal.visit(displayHost(project.url)) }} ↗
           </Button>
         </div>
       </div>

@@ -3,6 +3,9 @@ import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { Menu, X } from 'lucide-vue-next'
 import ThemeToggle from './ThemeToggle.vue'
 import NavItems from './NavItems.vue'
+import { useContent } from '../../i18n'
+
+const { ui } = useContent()
 
 const menuOpen = ref(false)
 const menuButtonRef = ref<HTMLButtonElement | null>(null)
@@ -58,7 +61,7 @@ onBeforeUnmount(() => {
       <a
         href="#"
         class="font-handwritten text-2xl leading-none tracking-tight text-fg"
-        aria-label="Início"
+        :aria-label="ui.home"
         @click="closeMenu"
       >
         L<span class="text-accent-ink">.</span>Adrian
@@ -67,13 +70,23 @@ onBeforeUnmount(() => {
       <div class="flex items-center gap-1">
         <NavItems class="hidden md:block" />
 
+        <a
+          :href="ui.otherLanguage.href"
+          :hreflang="ui.otherLanguage.lang"
+          :lang="ui.otherLanguage.lang"
+          :aria-label="ui.otherLanguage.ariaLabel"
+          class="flex h-9 items-center rounded-md px-2.5 font-mono text-xs text-fg-muted transition-colors duration-200 hover:bg-subtle hover:text-fg"
+        >
+          {{ ui.otherLanguage.label }}
+        </a>
+
         <ThemeToggle />
 
         <button
           ref="menuButtonRef"
           type="button"
           class="flex size-9 items-center justify-center rounded-md text-fg-muted transition-colors duration-200 hover:bg-subtle hover:text-fg active:scale-95 md:hidden"
-          :aria-label="menuOpen ? 'Fechar menu' : 'Abrir menu'"
+          :aria-label="menuOpen ? ui.closeMenu : ui.openMenu"
           :aria-expanded="menuOpen"
           aria-controls="mobile-menu"
           @click="menuOpen = !menuOpen"
