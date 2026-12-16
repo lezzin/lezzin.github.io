@@ -4,7 +4,6 @@ import { X } from 'lucide-vue-next'
 import Button from '../../../components/common/Button.vue'
 import { formatText } from '../../../utils/markdown'
 import { displayHost } from '../../../utils/url'
-import { inlineList } from '../../../utils/technologies'
 import type { Project } from '../../../types/project'
 
 const props = defineProps<{
@@ -74,7 +73,7 @@ onBeforeUnmount(() => {
   <Transition name="modal">
     <div
       v-if="open && project"
-      class="fixed inset-0 z-50 flex items-end justify-center bg-black/50 sm:items-center sm:p-6"
+      class="fixed inset-0 z-50 flex items-end justify-center bg-black/60 backdrop-blur-sm sm:items-center sm:p-6"
       @click.self="close"
     >
       <div
@@ -88,22 +87,25 @@ onBeforeUnmount(() => {
         <div
           class="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-line bg-surface px-6 py-4"
         >
-          <h2 id="project-modal-title" class="pt-1 text-lg font-semibold tracking-tight">
-            {{ project.name }}
-          </h2>
+          <div>
+            <p class="label">Estudo de caso</p>
+            <h2 id="project-modal-title" class="mt-1 text-xl font-semibold tracking-tight">
+              {{ project.name }}
+            </h2>
+          </div>
 
           <button
             ref="closeButtonRef"
             type="button"
             aria-label="Fechar"
-            class="-mr-2 flex size-9 shrink-0 items-center justify-center rounded-md text-fg-muted transition-colors hover:bg-subtle hover:text-fg"
+            class="-mr-2 flex size-9 shrink-0 items-center justify-center rounded-md text-fg-muted transition-colors duration-200 hover:bg-subtle hover:text-fg active:scale-95"
             @click="close"
           >
             <X :size="18" aria-hidden="true" />
           </button>
         </div>
 
-        <div class="space-y-6 px-6 py-6">
+        <div class="space-y-7 px-6 py-7">
           <section>
             <h3 class="modal-heading">Contexto</h3>
             <p class="modal-text" v-html="formatText(project.summary)" />
@@ -116,10 +118,11 @@ onBeforeUnmount(() => {
 
           <section>
             <h3 class="modal-heading">Solução</h3>
-            <ul class="modal-text list-disc space-y-1.5 pl-5 marker:text-fg-subtle">
+            <ul class="modal-text space-y-2">
               <li
                 v-for="(item, index) in project.solution"
                 :key="index"
+                class="relative pl-5 before:absolute before:left-0 before:top-[11px] before:h-0.5 before:w-2.5 before:rounded-full before:bg-accent"
                 v-html="formatText(item)"
               />
             </ul>
@@ -127,18 +130,27 @@ onBeforeUnmount(() => {
 
           <section>
             <h3 class="modal-heading">Resultado</h3>
-            <ul v-if="project.metrics?.length" class="modal-text mb-2 space-y-1">
-              <li v-for="metric in project.metrics" :key="metric.label">
-                <strong class="font-semibold text-fg">{{ metric.value }}</strong>
-                {{ metric.label }}
-              </li>
-            </ul>
+            <!-- dt antes de dd é a ordem válida; o flex-col-reverse só inverte a exibição -->
+            <dl v-if="project.metrics?.length" class="mb-4 grid gap-2 sm:grid-cols-2">
+              <div
+                v-for="metric in project.metrics"
+                :key="metric.label"
+                class="flex flex-col-reverse justify-end rounded-lg bg-subtle px-4 py-3"
+              >
+                <dt class="mt-0.5 text-sm text-fg/80">{{ metric.label }}</dt>
+                <dd class="text-xl font-semibold tracking-tight">{{ metric.value }}</dd>
+              </div>
+            </dl>
             <p class="modal-text" v-html="formatText(project.outcome)" />
           </section>
 
           <section>
             <h3 class="modal-heading">Tecnologias</h3>
-            <p class="modal-text">{{ inlineList(project.technologies) }}</p>
+            <ul class="flex flex-wrap gap-1.5">
+              <li v-for="technology in project.technologies" :key="technology" class="tag">
+                {{ technology }}
+              </li>
+            </ul>
           </section>
 
           <Button
@@ -158,7 +170,7 @@ onBeforeUnmount(() => {
 
 <style scoped lang="postcss">
 .modal-heading {
-  @apply mb-1.5 text-sm font-semibold text-fg;
+  @apply mb-2 font-mono text-xs uppercase tracking-[0.12em] text-fg-subtle;
 }
 
 .modal-text {

@@ -5,10 +5,18 @@ import { skillCategories } from '../../../constants/skills'
 
 <template>
   <PageSection id="skills">
-    <dl class="space-y-4">
-      <div v-for="category in skillCategories" :key="category.category" class="sm:flex sm:gap-6">
-        <dt class="font-medium sm:w-56 sm:shrink-0">{{ category.category }}</dt>
-        <dd class="text-fg-muted">{{ category.skills.join(', ') }}</dd>
+    <dl class="divide-y divide-line">
+      <div
+        v-for="category in skillCategories"
+        :key="category.category"
+        class="grid gap-2.5 py-4 first:pt-0 last:pb-0 sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-6"
+      >
+        <dt class="font-medium sm:pt-0.5">{{ category.category }}</dt>
+        <dd>
+          <ul class="flex flex-wrap gap-1.5">
+            <li v-for="skill in category.skills" :key="skill" class="tag">{{ skill }}</li>
+          </ul>
+        </dd>
       </div>
     </dl>
   </PageSection>

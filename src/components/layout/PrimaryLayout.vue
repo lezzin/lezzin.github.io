@@ -14,21 +14,23 @@ const footerText = computed(() => `© ${year.value} · Feito com Vue.js e Tailwi
   <div class="relative min-h-screen">
     <a
       href="#conteudo"
-      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-accent-fg"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-accent-fg focus:shadow-lg"
     >
       Pular para o conteúdo
     </a>
 
     <Header />
 
-    <main id="conteudo" tabindex="-1" class="page-container pt-16 focus:outline-none">
+    <main id="conteudo" tabindex="-1" class="pt-16 focus:outline-none">
       <slot />
     </main>
 
-    <footer class="border-t border-line">
-      <div class="page-container py-10">
+    <footer class="page-container">
+      <div
+        class="flex flex-col gap-3 border-t border-line py-10 sm:flex-row sm:items-end sm:justify-between"
+      >
         <p class="font-handwritten text-2xl leading-none text-fg">{{ profile.name }}</p>
-        <p class="mt-2 text-xs text-fg-subtle">{{ footerText }}</p>
+        <p class="font-mono text-xs text-fg-subtle">{{ footerText }}</p>
       </div>
     </footer>
   </div>

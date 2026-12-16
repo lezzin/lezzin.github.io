@@ -38,6 +38,11 @@ if (isBrowser) {
 export function useTheme() {
   // A escolha só é salva quando a pessoa usa o botão
   function toggleTheme() {
+    // Liga as transições de cor só durante a troca, para não animar o resto da navegação
+    const root = document.documentElement
+    root.classList.add('theme-transition')
+    window.setTimeout(() => root.classList.remove('theme-transition'), 300)
+
     theme.value = theme.value === 'dark' ? 'light' : 'dark'
     try {
       localStorage.setItem(STORAGE_KEY, theme.value)

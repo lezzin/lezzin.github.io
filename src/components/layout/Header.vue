@@ -47,8 +47,12 @@ onBeforeUnmount(() => {
 
 <template>
   <header
-    class="fixed inset-x-0 top-0 z-40 border-b bg-canvas transition-colors duration-200"
-    :class="scrolled || menuOpen ? 'border-line' : 'border-transparent'"
+    class="fixed inset-x-0 top-0 z-40 border-b transition-colors duration-300"
+    :class="
+      scrolled || menuOpen
+        ? 'border-line bg-canvas/85 backdrop-blur-md'
+        : 'border-transparent bg-canvas'
+    "
   >
     <div class="page-container flex h-16 items-center justify-between gap-4">
       <a
@@ -57,7 +61,7 @@ onBeforeUnmount(() => {
         aria-label="Início"
         @click="closeMenu"
       >
-        L<span class="text-accent">.</span>Adrian
+        L<span class="text-accent-ink">.</span>Adrian
       </a>
 
       <div class="flex items-center gap-1">
@@ -68,7 +72,7 @@ onBeforeUnmount(() => {
         <button
           ref="menuButtonRef"
           type="button"
-          class="flex size-9 items-center justify-center rounded-md text-fg-muted transition-colors hover:bg-subtle hover:text-fg md:hidden"
+          class="flex size-9 items-center justify-center rounded-md text-fg-muted transition-colors duration-200 hover:bg-subtle hover:text-fg active:scale-95 md:hidden"
           :aria-label="menuOpen ? 'Fechar menu' : 'Abrir menu'"
           :aria-expanded="menuOpen"
           aria-controls="mobile-menu"

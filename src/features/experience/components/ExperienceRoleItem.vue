@@ -6,6 +6,8 @@ defineProps<{
   role: ExperienceRole
   /** Cargo iniciado depois de um período fora da empresa */
   returned?: boolean
+  /** Com um cargo só, o período já aparece no topo da empresa */
+  showPeriod?: boolean
 }>()
 </script>
 
@@ -14,9 +16,9 @@ defineProps<{
     <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
       <h4 class="font-medium">
         {{ role.title }}
-        <span v-if="returned" class="text-sm font-normal text-fg-subtle">(retorno)</span>
+        <span v-if="returned" class="tag ml-1.5 align-middle">retorno</span>
       </h4>
-      <p class="text-sm text-fg-subtle">{{ role.period }}</p>
+      <p v-if="showPeriod" class="font-mono text-xs text-fg-subtle">{{ role.period }}</p>
     </div>
 
     <p
@@ -24,10 +26,13 @@ defineProps<{
       v-html="formatText(role.description)"
     />
 
-    <ul
-      class="mt-3 list-disc space-y-1.5 pl-5 text-[15px] leading-relaxed text-fg-muted marker:text-fg-subtle"
-    >
-      <li v-for="(item, index) in role.bulletPoints" :key="index" v-html="formatText(item)" />
+    <ul class="mt-3 space-y-2 text-[15px] leading-relaxed text-fg-muted">
+      <li
+        v-for="(item, index) in role.bulletPoints"
+        :key="index"
+        class="relative pl-5 before:absolute before:left-0 before:top-[11px] before:h-0.5 before:w-2.5 before:rounded-full before:bg-line-strong"
+        v-html="formatText(item)"
+      />
     </ul>
   </div>
 </template>

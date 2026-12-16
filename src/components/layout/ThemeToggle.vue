@@ -19,12 +19,20 @@ const label = computed(() => {
 <template>
   <button
     type="button"
-    class="flex size-9 items-center justify-center rounded-md text-fg-muted transition-colors hover:bg-subtle hover:text-fg"
+    class="group flex size-9 items-center justify-center rounded-md text-fg-muted transition-colors duration-200 hover:bg-subtle hover:text-fg active:scale-95"
     :aria-label="label"
     :aria-pressed="hydrated ? theme === 'dark' : undefined"
     @click="toggleTheme"
   >
-    <Sun :size="18" aria-hidden="true" class="dark:hidden" />
-    <Moon :size="18" aria-hidden="true" class="hidden dark:block" />
+    <Sun
+      :size="18"
+      aria-hidden="true"
+      class="transition-transform duration-500 group-hover:rotate-45 dark:hidden"
+    />
+    <Moon
+      :size="18"
+      aria-hidden="true"
+      class="hidden transition-transform duration-500 group-hover:-rotate-12 dark:block"
+    />
   </button>
 </template>

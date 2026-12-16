@@ -20,8 +20,8 @@ const props = withDefaults(
 )
 
 const variants: Record<Variant, string> = {
-  primary: 'bg-accent text-accent-fg hover:bg-accent/90',
-  secondary: 'border border-line-strong text-fg hover:bg-subtle',
+  primary: 'bg-accent text-accent-fg shadow-sm hover:bg-accent/90 hover:shadow',
+  secondary: 'border border-line-strong bg-surface text-fg hover:border-fg-subtle hover:bg-subtle',
   ghost: 'text-fg-muted hover:bg-subtle hover:text-fg',
 }
 
@@ -32,7 +32,7 @@ const sizes: Record<Size, string> = {
 }
 
 const classes = computed(() => [
-  'inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md font-medium transition-colors duration-150 disabled:pointer-events-none disabled:opacity-50',
+  'inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md font-medium transition-[background-color,border-color,color,box-shadow,transform] duration-200 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50',
   variants[props.variant],
   sizes[props.size],
 ])
