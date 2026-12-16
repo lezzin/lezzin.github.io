@@ -20,8 +20,8 @@ import { contactLinks } from '../../../constants/contacts'
           :color="contact.color"
           as-child
           :href="contact.href"
-          target="_blank"
-          rel="noopener noreferrer"
+          :target="contact.newTab ? '_blank' : undefined"
+          :rel="contact.newTab ? 'noopener noreferrer' : undefined"
           :aria-label="contact.ariaLabel"
         >
           <div class="flex items-center gap-2">

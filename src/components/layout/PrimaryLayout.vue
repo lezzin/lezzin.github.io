@@ -36,8 +36,8 @@ const containerClass = 'max-w-5xl mx-auto px-4 sm:px-6 md:px-8'
           <li v-for="contact in contactLinks" :key="contact.name">
             <a
               :href="contact.href"
-              target="_blank"
-              rel="noopener noreferrer"
+              :target="contact.newTab ? '_blank' : undefined"
+              :rel="contact.newTab ? 'noopener noreferrer' : undefined"
               :aria-label="contact.ariaLabel"
               class="flex items-center justify-center size-9 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
             >
