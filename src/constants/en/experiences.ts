@@ -18,7 +18,7 @@ export const experiences: Experience[] = [
       {
         title: 'Backend Developer Trainee',
         period: 'Apr 2025 – Feb 2026',
-        description: 'Worked on the backend of the ==credit and billing systems==.',
+        description: 'I worked on the backend of the ==credit and billing systems==.',
         bulletPoints: [
           '**Queues and messaging:** **RabbitMQ** and **Redis** for tens of thousands of invoices a day.',
           '**Performance:** reports from **tens of minutes down to seconds**.',
@@ -31,7 +31,7 @@ export const experiences: Experience[] = [
       {
         name: 'Credit pre-approval',
         summary: "API that instantly sets a customer's pre-approved credit limit.",
-        problem: 'The old queue-based version was hard to evolve and to audit.',
+        problem: 'The old queue-based version was hard to evolve and audit.',
         solution: [
           '**Full rewrite:** a single synchronous flow, with no queue.',
           '**Concurrency:** a per-customer lock (by CPF, the Brazilian tax ID) prevents duplicate analyses.',
@@ -41,13 +41,14 @@ export const experiences: Experience[] = [
         technologies: ['NestJS', 'TypeScript', 'TypeORM', 'PostgreSQL', 'Redis', 'Elastic APM'],
       },
       {
-        name: 'Invoice delivery schedule',
+        name: 'Invoice delivery scheduler',
         summary: 'Automatic invoice delivery by email, push, SMS and WhatsApp.',
-        problem: 'Manual sends, with no queue or tracking, caused delays and errors.',
+        problem:
+          'Invoices were sent manually, with no queue or tracking, causing delays and errors.',
         solution: [
           '**Queue pipeline:** independent stages running in parallel.',
           '**Extensible:** new channels without changing the delivery flow.',
-          '**Reliable:** automatic retries, with no duplicate sends.',
+          '**Reliable:** automatic retries, without duplicate deliveries.',
         ],
         outcome: 'Tens of thousands of invoices a day, with no manual work.',
         metrics: [
@@ -61,7 +62,7 @@ export const experiences: Experience[] = [
         summary: 'API built from scratch that generates heavy CSV reports in the background.',
         problem: 'Reports took tens of minutes and froze the screen.',
         solution: [
-          '**One queue per report:** isolated workers, each with tuned memory.',
+          '**One queue per report:** isolated workers, with memory tuned to each report.',
           '**Streaming:** cursor-based reads, with compressed CSV written straight to storage.',
           '**Control:** progress, cancellation and stall detection.',
         ],
@@ -74,16 +75,16 @@ export const experiences: Experience[] = [
       },
       {
         name: 'WhatsApp microservice',
-        summary: "Service that centralizes the company's WhatsApp and SMS sends.",
-        problem: 'Every change to a template text required a new deployment.',
+        summary: "Service that centralizes the company's WhatsApp and SMS messages.",
+        problem: 'Every change to a message template required a new deployment.',
         solution: [
-          '**Official integration:** sends through the OMNE API.',
-          '**Templates without deployments:** managed by category and reason.',
+          '**Official integration:** messages sent through the OMNE API.',
+          '**No-deploy templates:** managed by category and purpose.',
           '**Fallback:** automatic SMS when WhatsApp fails.',
         ],
-        outcome: 'A single channel, with tens of thousands of sends a day.',
+        outcome: 'A single channel, handling tens of thousands of messages a day.',
         metrics: [
-          { value: '10k+', label: 'sends per day' },
+          { value: '10k+', label: 'messages per day' },
           { value: '0', label: 'deployments to change a template' },
         ],
         technologies: ['NestJS', 'TypeScript', 'TypeORM', 'Redis', 'API OMNE'],
@@ -98,7 +99,7 @@ export const experiences: Experience[] = [
       {
         title: 'Freelance Full-stack Developer',
         period: 'Feb 2026 – Aug 2026',
-        description: 'Built and deployed a ==management web system== for franchise networks.',
+        description: 'I built and deployed a ==web management system== for franchise networks.',
         bulletPoints: [
           '**Full-stack:** **Laravel**, **MySQL**, **Tailwind CSS** and **Alpine.js**.',
           '**Product:** every stage, from requirements to deployment.',
@@ -110,10 +111,10 @@ export const experiences: Experience[] = [
         name: 'Franquias Panda platform',
         summary: 'A complete portal for a franchise network, from sale to signed contract.',
         problem:
-          'Processes spread across informal channels delayed contracts and hid the state of the business.',
+          'Processes scattered across informal channels delayed contracts and left the business without visibility.',
         solution: [
           '**CRM:** a sales funnel from prospecting to closing.',
-          '**Contracts:** PDFs with electronic signature via link.',
+          '**Contracts:** PDF contracts signed electronically via a link.',
           '**Franchisee hub:** content, materials, reports and tools.',
         ],
         outcome: 'Built solo and validated with the client, from requirements to deployment.',
@@ -130,7 +131,7 @@ export const experiences: Experience[] = [
       {
         title: 'Freelance Full-stack Developer',
         period: 'Jan 2024 – Dec 2024',
-        description: 'Built and launched a ==literary publishing platform==.',
+        description: 'I built and launched a ==literary publishing platform==.',
         bulletPoints: [
           '**Architecture:** **CodeIgniter** and **MySQL** with well-separated layers.',
           '**Community:** profiles, comments, ratings and reading metrics.',
