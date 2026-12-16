@@ -39,42 +39,43 @@ const cvs = {
     file: 'cv.pdf',
     lang: 'pt-BR',
     title: 'Currículo — Leandro Adrian da Silva',
-    role: 'Desenvolvedor Backend · NestJS e Laravel',
+    role: 'Desenvolvedor Backend · NestJS, Laravel, Node.js e PHP',
     location: 'Minas Gerais, Brasil',
     phone: shared.phone,
     siteHref: 'https://lezzin.github.io/',
     labels: {
-      summary: 'Resumo',
+      summary: 'Resumo profissional',
       experience: 'Experiência profissional',
-      education: 'Formação',
+      education: 'Formação acadêmica',
       skills: 'Competências técnicas',
       languages: 'Idiomas',
     },
     summary:
-      'Desenvolvedor backend com foco em <b>Laravel</b> e <b>NestJS</b>, com experiência em microsserviços, arquiteturas assíncronas, mensageria e modernização de sistemas legados. Resultados mensuráveis em performance e volume: <b>redução de 95%</b> no tempo de geração de relatórios e <b>40.000+ mensagens processadas por dia</b>. Graduando em Engenharia de Software, com perfil analítico, aprendizado rápido e interesse em DevOps e desenvolvimento assistido por IA.',
+      'Desenvolvedor backend com <b>PHP (Laravel)</b> e <b>TypeScript (NestJS)</b>, atuando em sistemas de crédito, cobrança e faturamento no setor financeiro. Experiência com microsserviços, processamento assíncrono com RabbitMQ e Redis, PostgreSQL e modernização de sistemas legados. Reduzi em <b>95%</b> o tempo de geração de relatórios e desenvolvi o envio automatizado de faturas, que processa <b>40.000+ mensagens por dia</b>. Como freelancer, entreguei duas plataformas web completas, dos requisitos ao deploy.',
     experience: [
       {
         company: 'Ágil Empréstimos',
         place: 'Monte Belo, MG',
         roles: [
           {
-            title: 'Desenvolvedor Backend Junior',
+            title: 'Desenvolvedor Backend Júnior',
             period: 'Ago 2026 – Atual',
             bullets: [
-              'Desenvolvo e mantenho os serviços essenciais de crédito e cobrança.',
-              'Reescrevi a API de pré-aprovação de crédito (NestJS) como fluxo síncrono, com trava por CPF contra análises duplicadas e decisões auditadas e monitoradas com Elastic APM.',
-              'Refatorei microsserviços legados com logs estruturados, criei novos microsserviços padronizados com apoio de IA e os documentei para times técnicos e de negócio com Vitepress e Mermaid.',
+              'Desenvolvo e mantenho os serviços de crédito e cobrança da empresa.',
+              'Reescrevi a API de pré-aprovação de crédito (NestJS, TypeORM, PostgreSQL, Redis), trocando uma arquitetura em filas, difícil de evoluir e auditar, por um fluxo síncrono com lock por CPF contra análises duplicadas.',
+              'Implementei auditoria e monitoramento com Elastic APM de cada decisão de crédito, rastreável em produção.',
+              'Refatorei microsserviços legados com logs estruturados, criei novos microsserviços padronizados com apoio de IA e documentei APIs e fluxos para times técnicos e de negócio com Vitepress e Mermaid.',
             ],
           },
           {
             title: 'Desenvolvedor Backend Trainee',
             period: 'Abr 2025 – Fev 2026',
             bullets: [
-              'Participei de todo o ciclo de desenvolvimento: requisitos com POs, arquitetura, modelagem de dados, implementação, testes, deploy e suporte pós-produção.',
-              'Desenvolvi o sistema de agendamento de envio automatizado de faturas (e-mail, SMS, push e WhatsApp), processando <b>40.000+ mensagens por dia</b> com arquitetura assíncrona (RabbitMQ, Redis), monitoramento de entregas, auditoria e dashboards operacionais.',
-              'Reestruturei o sistema de relatórios para processamento assíncrono e paralelo: <b>redução de 95%</b> no tempo de execução (de aproximadamente 40 minutos para menos de 2).',
-              'Evoluí o microsserviço de WhatsApp, usado por todas as áreas da empresa e parceiros, com <b>10.000+ mensagens por dia</b> (tokens de cadastro, assinatura de contratos e vendas).',
-              'Fiz a manutenção evolutiva e corretiva do backoffice legado em CodeIgniter: refatoração, correção de bugs críticos e melhorias de performance.',
+              'Atuei em todo o ciclo: requisitos com POs, arquitetura, modelagem de dados, testes, deploy e suporte.',
+              'Desenvolvi o sistema de agendamento e envio automatizado de faturas por e-mail, SMS, push e WhatsApp (Laravel, PostgreSQL, RabbitMQ, Redis, Firebase), processando <b>40.000+ mensagens por dia</b>, com retentativas sem envios duplicados, monitoramento de entregas, auditoria e dashboards operacionais.',
+              'Criei do zero uma API de relatórios assíncronos (Laravel, Redis, Supervisor, Docker) com filas dedicadas para 14 relatórios e leitura por cursor: <b>redução de 95%</b> no tempo de geração (de cerca de 40 min para menos de 2).',
+              'Evoluí o microsserviço de WhatsApp e SMS (NestJS, TypeORM, Redis), usado por todas as áreas da empresa e por parceiros, com <b>10.000+ mensagens por dia</b>: integração com a API OMNE, templates editáveis sem deploy e fallback automático para SMS.',
+              'Mantive o backoffice legado em CodeIgniter: refatoração, correção de bugs críticos e ganhos de performance.',
             ],
           },
         ],
@@ -87,7 +88,7 @@ const cvs = {
             title: 'Desenvolvedor Fullstack',
             period: 'Fev 2026 – Ago 2026',
             bullets: [
-              'Desenvolvi sozinho, dos requisitos ao deploy, a plataforma de gestão de uma rede de franquias: CRM de vendas, contratos em PDF com assinatura eletrônica e central do franqueado (Laravel, MySQL, Tailwind CSS, Alpine.js).',
+              'Desenvolvi sozinho, dos requisitos ao deploy, a plataforma de gestão de uma rede de franquias (Laravel, MySQL, Tailwind CSS, Alpine.js): CRM com funil de vendas, contratos em PDF com assinatura eletrônica por link e central do franqueado.',
             ],
           },
         ],
@@ -100,7 +101,8 @@ const cvs = {
             title: 'Desenvolvedor Fullstack',
             period: 'Jan 2024 – Dez 2024',
             bullets: [
-              'Criei e lancei uma rede social literária em que autores vendem livros e recebem doações: marketplace com repasse ao autor (Stripe Connect), fluxo de reembolsos, feed e moderação (CodeIgniter, MySQL).',
+              'Criei e lancei uma rede social literária (CodeIgniter 4, MySQL) para autores independentes venderem livros e receberem doações.',
+              'Integrei pagamentos com Stripe Connect (repasse direto ao autor) e implementei o fluxo de reembolso, além de feed, seguidores, notificações e moderação de conteúdo.',
             ],
           },
         ],
@@ -108,7 +110,7 @@ const cvs = {
     ],
     education: [
       {
-        title: 'Bacharelado em Engenharia de Software',
+        title: 'Bacharelado em Engenharia de Software (em andamento)',
         school: 'Unicesumar',
         period: '2024 – 2027',
       },
@@ -119,11 +121,17 @@ const cvs = {
       },
     ],
     skills: [
-      ['Backend', 'PHP (Laravel, CodeIgniter), TypeScript (NestJS), Node.js, TypeORM'],
-      ['Mensageria e cache', 'RabbitMQ, Redis'],
-      ['Bancos de dados', 'PostgreSQL, MySQL'],
-      ['Infraestrutura', 'Docker, Kubernetes, MinIO, Supervisor, Linux, Elastic APM'],
-      ['Frontend', 'Vue.js, Tailwind CSS, Alpine.js'],
+      ['Backend', 'PHP, TypeScript, Laravel, NestJS, Node.js, CodeIgniter, TypeORM, SQL'],
+      ['Arquitetura', 'Microsserviços, processamento assíncrono, filas, Clean Architecture, SOLID'],
+      [
+        'Dados e mensageria',
+        'PostgreSQL, MySQL, otimização de queries, migrations, RabbitMQ, Redis',
+      ],
+      [
+        'Infraestrutura',
+        'Docker, Linux, Supervisor, MinIO, Elastic APM, logs estruturados, Git, Azure DevOps',
+      ],
+      ['Frontend', 'JavaScript, Vue.js, Vite, Tailwind CSS, Alpine.js, Blade, jQuery, Bootstrap'],
       [
         'IA e documentação',
         'ChatGPT, Claude e Gemini (desenvolvimento assistido), Vitepress, Mermaid',
@@ -135,19 +143,19 @@ const cvs = {
     file: 'cv-en.pdf',
     lang: 'en',
     title: 'Resume — Leandro Adrian da Silva',
-    role: 'Backend Developer · NestJS and Laravel',
+    role: 'Backend Developer · NestJS, Laravel, Node.js and PHP',
     location: 'Minas Gerais, Brazil',
     phone: shared.phoneIntl,
     siteHref: 'https://lezzin.github.io/en/',
     labels: {
-      summary: 'Summary',
+      summary: 'Professional summary',
       experience: 'Work experience',
       education: 'Education',
       skills: 'Technical skills',
       languages: 'Languages',
     },
     summary:
-      'Backend developer focused on <b>Laravel</b> and <b>NestJS</b>, experienced in microservices, asynchronous architectures, messaging and legacy system modernization. Measurable results in performance and volume: a <b>95% reduction</b> in report generation time and <b>40,000+ messages processed per day</b>. Software Engineering undergraduate with an analytical mindset, a fast learner, interested in DevOps and AI-assisted development.',
+      'Backend developer working with <b>PHP (Laravel)</b> and <b>TypeScript (NestJS)</b> on credit, collections and billing systems in the financial sector. Experienced in microservices, asynchronous processing with RabbitMQ and Redis, PostgreSQL and legacy system modernization. Cut report generation time by <b>95%</b> and built the automated invoice delivery system, which processes <b>40,000+ messages per day</b>. As a freelancer, delivered two complete web platforms, from requirements to deployment.',
     experience: [
       {
         company: 'Ágil Empréstimos',
@@ -157,20 +165,21 @@ const cvs = {
             title: 'Junior Backend Developer',
             period: 'Aug 2026 – Present',
             bullets: [
-              'Build and maintain the core credit and collections services.',
-              'Rewrote the credit pre-approval API (NestJS) as a synchronous flow, with a per-customer lock against duplicate analyses and decisions audited and monitored with Elastic APM.',
-              'Refactored legacy microservices with structured logs, built new standardized microservices with AI assistance and documented them for technical and business teams with Vitepress and Mermaid.',
+              'Build and maintain the company’s credit and collections services.',
+              'Rewrote the credit pre-approval API (NestJS, TypeORM, PostgreSQL, Redis), replacing a queue-based design that was hard to evolve and audit with a synchronous flow and a per-customer lock against duplicates.',
+              'Added auditing and Elastic APM monitoring to every credit decision, traceable in production.',
+              'Refactored legacy microservices with structured logs, built new standardized microservices with AI assistance and documented APIs and flows for technical and business teams with Vitepress and Mermaid.',
             ],
           },
           {
             title: 'Backend Developer Trainee',
             period: 'Apr 2025 – Feb 2026',
             bullets: [
-              'Worked across the full development cycle: requirements with POs, architecture, data modeling, implementation, testing, deployment and post-production support.',
-              'Built the automated invoice delivery scheduler (email, SMS, push and WhatsApp), processing <b>40,000+ messages per day</b> on an asynchronous architecture (RabbitMQ, Redis) with delivery monitoring, auditing and operational dashboards.',
-              'Redesigned the reporting system for asynchronous, parallel processing: a <b>95% reduction</b> in execution time (from about 40 minutes to under 2).',
-              'Evolved the WhatsApp microservice used by every department and partners, handling <b>10,000+ messages per day</b> (sign-up tokens, contract signing and sales).',
-              'Maintained and improved the legacy CodeIgniter back office: refactoring, critical bug fixes and performance improvements.',
+              'Worked across the full cycle: requirements with POs, architecture, data modeling, testing, deployment and production support.',
+              'Built the automated invoice scheduling and delivery system for email, SMS, push and WhatsApp (Laravel, PostgreSQL, RabbitMQ, Redis, Firebase), processing <b>40,000+ messages per day</b> with retries without duplicate sends, delivery monitoring, auditing and operational dashboards.',
+              'Built an asynchronous reporting API from scratch (Laravel, Redis, Supervisor, Docker) with dedicated queues for 14 reports and cursor-based reads: a <b>95% reduction</b> in generation time (from about 40 min to under 2).',
+              'Evolved the WhatsApp and SMS microservice (NestJS, TypeORM, Redis) used by every department and by partners, handling <b>10,000+ messages per day</b>: OMNE API integration, templates editable without a deploy and automatic SMS fallback.',
+              'Maintained the legacy CodeIgniter back office: refactoring, critical bug fixes and performance improvements.',
             ],
           },
         ],
@@ -183,7 +192,7 @@ const cvs = {
             title: 'Full-stack Developer',
             period: 'Feb 2026 – Aug 2026',
             bullets: [
-              'Built solo, from requirements to deployment, the management platform for a franchise network: a sales CRM, PDF contracts with electronic signature and a franchisee hub (Laravel, MySQL, Tailwind CSS, Alpine.js).',
+              'Built solo, from requirements to deployment, the management platform for a franchise network (Laravel, MySQL, Tailwind CSS, Alpine.js): a sales-funnel CRM, PDF contracts with electronic signature by link and a franchisee hub.',
             ],
           },
         ],
@@ -196,7 +205,8 @@ const cvs = {
             title: 'Full-stack Developer',
             period: 'Jan 2024 – Dec 2024',
             bullets: [
-              'Built and launched a literary social network where authors sell books and receive donations: a marketplace with payouts to authors (Stripe Connect), refunds, feed and moderation (CodeIgniter, MySQL).',
+              'Built and launched a literary social network (CodeIgniter 4, MySQL) for independent authors to sell books and get donations.',
+              'Integrated Stripe Connect payments (direct payouts to authors) and built the refund flow, plus the feed, followers, notifications and content moderation.',
             ],
           },
         ],
@@ -215,11 +225,14 @@ const cvs = {
       },
     ],
     skills: [
-      ['Backend', 'PHP (Laravel, CodeIgniter), TypeScript (NestJS), Node.js, TypeORM'],
-      ['Messaging and cache', 'RabbitMQ, Redis'],
-      ['Databases', 'PostgreSQL, MySQL'],
-      ['Infrastructure', 'Docker, Kubernetes, MinIO, Supervisor, Linux, Elastic APM'],
-      ['Frontend', 'Vue.js, Tailwind CSS, Alpine.js'],
+      ['Backend', 'PHP, TypeScript, Laravel, NestJS, Node.js, CodeIgniter, TypeORM, SQL'],
+      ['Architecture', 'Microservices, asynchronous processing, queues, Clean Architecture, SOLID'],
+      ['Data and messaging', 'PostgreSQL, MySQL, query optimization, migrations, RabbitMQ, Redis'],
+      [
+        'Infrastructure',
+        'Docker, Linux, Supervisor, MinIO, Elastic APM, structured logging, Git, Azure DevOps',
+      ],
+      ['Frontend', 'JavaScript, Vue.js, Vite, Tailwind CSS, Alpine.js, Blade, jQuery, Bootstrap'],
       [
         'AI and documentation',
         'ChatGPT, Claude and Gemini (AI-assisted development), Vitepress, Mermaid',
@@ -235,14 +248,14 @@ const html = (cv) => `<!doctype html>
 @font-face { font-family: Epilogue; src: url('${FONT_EXT}') format('woff2'); font-weight: 100 900; unicode-range: U+0100-024F; }
 @page { size: A4; margin: 11mm 15mm 10mm; }
 * { margin: 0; padding: 0; box-sizing: border-box; }
-body { font-family: Epilogue, sans-serif; font-size: 9.1pt; line-height: 1.38; color: #171A19; }
+body { font-family: Epilogue, sans-serif; font-size: 9pt; line-height: 1.34; color: #171A19; }
 a { color: inherit; text-decoration: none; }
 b { font-weight: 600; color: #171A19; }
 header { padding-bottom: 9pt; border-bottom: 1px solid #E7EAE8; }
 h1 { font-size: 20pt; font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; }
 .role { margin-top: 3pt; font-size: 11pt; color: #047857; font-weight: 500; }
 .contact { margin-top: 7pt; color: #4F5753; display: flex; flex-wrap: wrap; gap: 2pt 12pt; font-size: 8.8pt; }
-section { margin-top: 10pt; }
+section { margin-top: 9pt; }
 h2 { break-after: avoid; }
 .skills, .row { break-inside: avoid; }
 h2 { font-family: ui-monospace, 'Liberation Mono', monospace; font-size: 7.8pt; font-weight: 400; letter-spacing: 0.14em; text-transform: uppercase; color: #6B7470; margin-bottom: 4pt; }
