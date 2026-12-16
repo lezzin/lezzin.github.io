@@ -2,10 +2,17 @@
 @tailwind components;
 @tailwind utilities;
 
-@layer utilities {
-  .font-handwritten {
-    font-family: 'Caveat Variable', cursive;
-  }
+/*
+ * Caveat é usada só no logo ("L.Adrian") e no nome do rodapé, então o arquivo é um subset
+ * com apenas esses caracteres (6,5 KB em vez de ~75 KB). Texto novo em font-handwritten
+ * com outros caracteres cai na fonte cursive do sistema: gere o subset de novo.
+ */
+@font-face {
+  font-family: 'Caveat';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./fonts/caveat-subset.woff2') format('woff2');
 }
 
 @layer base {

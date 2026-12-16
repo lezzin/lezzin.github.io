@@ -13,7 +13,7 @@ export default {
           '"Segoe UI"',
           'sans-serif',
         ],
-        handwritten: ['"Caveat Variable"', 'cursive'],
+        handwritten: ['Caveat', 'cursive'],
       },
     },
   },

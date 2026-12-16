@@ -1,5 +1,4 @@
 import '@fontsource-variable/epilogue'
-import '@fontsource-variable/caveat'
 
 import './assets/index.css'
 
