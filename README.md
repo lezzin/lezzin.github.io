@@ -21,6 +21,7 @@ npm run dev       # servidor de desenvolvimento
 npm run build     # checagem de tipos (vue-tsc) + build em dist/
 npm run preview   # serve o build localmente
 npm run format    # Prettier
+npm run cv        # gera public/cv.pdf e public/cv-en.pdf (precisa de: npx playwright install chromium)
 ```
 
 ## Editando o conteúdo

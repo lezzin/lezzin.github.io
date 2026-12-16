@@ -11,6 +11,7 @@ Personal portfolio (single-page site) built with Vue 3 (`<script setup>` SFCs) +
 - `npm run dev` — Vite dev server
 - `npm run build` — type-check with `vue-tsc -b`, `vite build` to `dist/`, an SSR build of `src/entry-server.ts` to `dist-ssr/`, then `scripts/prerender.mjs` renders the app into `dist/index.html` (see Prerendering). This is the only correctness check: there are no tests and no linter.
 - `npm run preview` — serve the built `dist/`
+- `npm run cv` — regenerate the résumés `public/cv.pdf` (pt) and `public/cv-en.pdf` (en) from the data in `scripts/generate-cv.mjs`, printed to one A4 page each by Playwright's Chromium (`npx playwright install chromium` once). The résumé has more detail than the site (phone, education, more bullets), but its figures must match `src/constants`; after editing, check that each PDF still fits on one page (`pdfinfo public/cv.pdf`). The site links each language to its own PDF via `ui.contactLinks.cvHref`.
 - `npm run format` — Prettier (single quotes, no semicolons, 2 spaces, width 100, trailing commas es5)
 
 Deployment: pushing to `main` triggers `.github/workflows/deploy.yml` (Node 22, `npm ci && npm run build`, upload `dist` to GitHub Pages). There is no manual deploy script.

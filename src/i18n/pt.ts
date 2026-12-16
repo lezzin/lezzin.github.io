@@ -59,6 +59,7 @@ const ui: UiText = {
     whatsappMessage: 'Olá, Leandro! Vi seu portfólio e gostaria de conversar.',
     cv: 'Currículo',
     cvAria: 'Abrir currículo em PDF',
+    cvHref: '/cv.pdf',
   },
 }
 

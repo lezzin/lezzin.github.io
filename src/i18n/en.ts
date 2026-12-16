@@ -58,8 +58,9 @@ const ui: UiText = {
     githubAria: 'Open GitHub profile',
     whatsappAria: 'Send a WhatsApp message',
     whatsappMessage: 'Hi Leandro! I saw your portfolio and would like to talk.',
-    cv: 'Resume (in Portuguese)',
-    cvAria: 'Open resume, a PDF in Portuguese',
+    cv: 'Resume',
+    cvAria: 'Open resume (PDF)',
+    cvHref: '/cv-en.pdf',
   },
 }
 

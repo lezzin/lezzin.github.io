@@ -54,7 +54,7 @@ export function buildContactLinks(email: string, text: UiText['contactLinks']): 
     {
       id: 'cv',
       name: text.cv,
-      href: '/cv.pdf',
+      href: text.cvHref,
       ariaLabel: text.cvAria,
       icon: FileDown,
       newTab: true,

@@ -56,6 +56,7 @@ export interface UiText {
     whatsappMessage: string
     cv: string
     cvAria: string
+    cvHref: string
   }
 }
 
