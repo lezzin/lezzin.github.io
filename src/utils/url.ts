@@ -1,0 +1,4 @@
+/** 'https://www.site.com.br/' -> 'site.com.br' */
+export function displayHost(url: string): string {
+  return new URL(url).hostname.replace(/^www\./, '')
+}

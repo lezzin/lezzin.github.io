@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import { inject } from 'vue'
-import { ArrowUpRight, Code2 } from 'lucide-vue-next'
+import { ArrowUpRight, Code2, ExternalLink } from 'lucide-vue-next'
 import type { Project } from '../../types/project'
 import { projectModalKey } from '../../types/project-modal'
 import { formatText } from '../../utils/markdown'
+import { displayHost } from '../../utils/url'
 
 const props = defineProps<{
   project: Project
@@ -46,6 +47,19 @@ const openProject = () => {
       class="mb-4 w-full text-sm leading-relaxed text-slate-600 dark:text-slate-400"
       v-html="formatText(project.summary)"
     />
+
+    <!-- z-10 coloca o link acima do botão esticado sobre o card -->
+    <a
+      v-if="project.url"
+      :href="project.url"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="relative z-10 -mt-2 mb-4 inline-flex w-fit items-center gap-1.5 text-xs font-semibold text-emerald-700 hover:text-emerald-800 hover:underline underline-offset-4 dark:text-emerald-400 dark:hover:text-emerald-300"
+      :aria-label="`Abrir site do projeto ${project.name} (${displayHost(project.url)})`"
+    >
+      <ExternalLink :size="12" aria-hidden="true" />
+      {{ displayHost(project.url) }}
+    </a>
 
     <div class="mt-auto w-full border-t border-slate-100 pt-3 dark:border-slate-700/70">
       <div class="flex flex-wrap items-center gap-1.5">

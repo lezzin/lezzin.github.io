@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import { CheckCircle2, X } from 'lucide-vue-next'
+import { CheckCircle2, ExternalLink, X } from 'lucide-vue-next'
 import { formatText } from '../../../utils/markdown'
+import { displayHost } from '../../../utils/url'
 import type { Project } from '../../../types/project'
 
 const props = defineProps<{
@@ -168,6 +169,17 @@ onBeforeUnmount(() => {
               v-html="formatText(project.outcome)"
             />
           </section>
+
+          <a
+            v-if="project.url"
+            :href="project.url"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 rounded-lg border border-slate-200 dark:border-slate-700 px-4 py-2 text-sm font-semibold text-slate-700 dark:text-slate-200 hover:border-emerald-300 dark:hover:border-emerald-700 hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+          >
+            <ExternalLink :size="14" aria-hidden="true" />
+            Visitar {{ displayHost(project.url) }}
+          </a>
         </div>
       </div>
     </div>
