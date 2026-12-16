@@ -10,6 +10,8 @@ const props = defineProps<{
   role: ExperienceRole
   /** Mostra cargo e período; usado quando a empresa tem mais de um cargo */
   showHeading?: boolean
+  /** Cargo iniciado depois de um período fora da empresa */
+  returned?: boolean
 }>()
 
 const showAllBullets = ref(false)
@@ -24,9 +26,11 @@ const remainingBulletsCount = computed(() =>
   Math.max(0, props.role.bulletPoints.length - VISIBLE_BULLETS_COUNT)
 )
 
-const toggleBulletsText = computed(() =>
-  showAllBullets.value ? 'Ver menos' : `Ver mais ${remainingBulletsCount.value} pontos`
-)
+const toggleBulletsText = computed(() => {
+  if (showAllBullets.value) return 'Ver menos'
+  const count = remainingBulletsCount.value
+  return `Ver mais ${count} ${count === 1 ? 'ponto' : 'pontos'}`
+})
 </script>
 
 <template>
@@ -34,6 +38,12 @@ const toggleBulletsText = computed(() =>
     <div v-if="showHeading" class="flex flex-wrap items-baseline justify-between gap-x-3 mb-2">
       <h4 class="text-base font-bold text-slate-900 dark:text-slate-100">
         {{ role.title }}
+        <span
+          v-if="returned"
+          class="ml-1.5 align-middle inline-flex rounded-full bg-emerald-100 dark:bg-emerald-900/40 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-300"
+        >
+          Retorno
+        </span>
       </h4>
       <span class="text-xs font-medium text-slate-500 dark:text-slate-400 whitespace-nowrap">
         {{ role.period }}

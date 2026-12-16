@@ -4,6 +4,7 @@ import { ArrowUpRight, Calendar, FolderOpen } from 'lucide-vue-next'
 import type { Experience } from '../../../types/experience'
 import { projectModalKey } from '../../../types/project-modal'
 import ExperienceRoleItem from './ExperienceRoleItem.vue'
+import { groupRolePeriods } from '../../../utils/period'
 
 const props = defineProps<{
   experience: Experience
@@ -14,13 +15,8 @@ const projectModal = inject(projectModalKey)
 const hasMultipleRoles = computed(() => props.experience.roles.length > 1)
 const currentRole = computed(() => props.experience.roles[0]!)
 
-// Período total na empresa: início do cargo mais antigo até o fim do mais recente
-const totalPeriod = computed(() => {
-  const roles = props.experience.roles
-  const start = roles[roles.length - 1]!.period.split(' – ')[0]
-  const end = roles[0]!.period.split(' – ')[1]
-  return `${start} – ${end}`
-})
+// Períodos contínuos na empresa; mais de um quando a pessoa saiu e voltou
+const rolePeriods = computed(() => groupRolePeriods(props.experience.roles))
 </script>
 
 <template>
@@ -44,10 +40,13 @@ const totalPeriod = computed(() => {
         </div>
 
         <span
-          class="self-start inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800/80 px-3 py-1 rounded-full whitespace-nowrap"
+          class="self-start inline-flex flex-wrap items-center gap-x-1.5 text-xs font-medium text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800/80 px-3 py-1 rounded-full"
         >
           <Calendar :size="12" aria-hidden="true" class="text-emerald-500" />
-          {{ totalPeriod }}
+          <template v-for="(segment, i) in rolePeriods.segments" :key="segment.start">
+            <span v-if="i > 0" aria-hidden="true">·</span>
+            <span class="whitespace-nowrap">{{ segment.start }} – {{ segment.end }}</span>
+          </template>
         </span>
       </div>
 
@@ -55,12 +54,16 @@ const totalPeriod = computed(() => {
         v-if="hasMultipleRoles"
         class="relative space-y-6 border-l-2 border-slate-200 dark:border-slate-800 pl-5 ml-1"
       >
-        <li v-for="role in experience.roles" :key="role.title" class="relative">
+        <li v-for="(role, i) in experience.roles" :key="role.title" class="relative">
           <span
             class="absolute -left-[27px] top-1.5 size-3 rounded-full border-2 border-white dark:border-slate-900 bg-emerald-500"
             aria-hidden="true"
           />
-          <ExperienceRoleItem :role="role" show-heading />
+          <ExperienceRoleItem
+            :role="role"
+            show-heading
+            :returned="rolePeriods.returnedRoles.has(i)"
+          />
         </li>
       </ol>
 
