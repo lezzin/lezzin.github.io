@@ -2,22 +2,15 @@
 import PageSection from '../../../components/layout/PageSection.vue'
 import { profile } from '../../../constants/profile'
 import { formatText } from '../../../utils/markdown'
-
-const [lead, ...paragraphs] = profile.about
 </script>
 
 <template>
   <PageSection id="about">
-    <div class="max-w-2xl">
+    <div class="space-y-4 leading-relaxed text-fg-muted">
       <p
-        v-if="lead"
-        class="text-pretty text-lg leading-relaxed text-fg sm:text-xl"
-        v-html="formatText(lead)"
-      />
-      <p
-        v-for="(paragraph, index) in paragraphs"
+        v-for="(paragraph, index) in profile.about"
         :key="index"
-        class="mt-5 text-pretty leading-relaxed text-fg-muted"
+        class="text-pretty"
         v-html="formatText(paragraph)"
       />
     </div>

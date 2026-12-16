@@ -6,7 +6,7 @@ import { experiences } from '../../../constants/experiences'
 
 <template>
   <PageSection id="experience">
-    <div class="space-y-14 sm:space-y-16">
+    <div class="space-y-12">
       <ExperienceItem
         v-for="(experience, index) in experiences"
         :key="`${experience.company}-${index}`"

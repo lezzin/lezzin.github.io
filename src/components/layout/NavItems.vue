@@ -25,11 +25,9 @@ const activeId = useActiveSection()
         <a
           :href="`#${section.id}`"
           :aria-current="section.id === activeId ? 'location' : undefined"
-          class="relative block rounded-md text-sm transition-colors duration-150"
+          class="block rounded-md px-3 text-sm transition-colors duration-150"
           :class="[
-            orientation === 'vertical'
-              ? 'px-3 py-2.5 aria-[current]:bg-subtle'
-              : 'px-3 py-2 after:absolute after:inset-x-3 after:-bottom-px after:h-px after:bg-accent after:opacity-0 after:transition-opacity aria-[current]:after:opacity-100',
+            orientation === 'vertical' ? 'py-2.5' : 'py-2',
             section.id === activeId ? 'font-medium text-fg' : 'text-fg-muted hover:text-fg',
           ]"
           @click="emit('navigate')"

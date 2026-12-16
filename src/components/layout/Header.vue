@@ -63,8 +63,6 @@ onBeforeUnmount(() => {
       <div class="flex items-center gap-1">
         <NavItems class="hidden md:block" />
 
-        <span class="mx-2 hidden h-5 w-px bg-line md:block" aria-hidden="true" />
-
         <ThemeToggle />
 
         <button

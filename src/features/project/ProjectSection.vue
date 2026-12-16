@@ -13,14 +13,12 @@ const projects = experiences.flatMap((experience) =>
 
 <template>
   <PageSection id="projects">
-    <p class="max-w-2xl text-pretty leading-relaxed text-fg-muted">
-      Cada projeto abre um estudo de caso com o problema, as decisões técnicas e o resultado.
-    </p>
+    <p class="text-fg-muted">Clique em um projeto para ler o estudo de caso.</p>
 
-    <ol class="mt-8 border-t border-line">
-      <li v-for="(entry, index) in projects" :key="entry.project.name" class="border-b border-line">
-        <ProjectItem :project="entry.project" :context="entry.context" :number="index + 1" />
+    <ul class="mt-4 divide-y divide-line">
+      <li v-for="entry in projects" :key="entry.project.name">
+        <ProjectItem :project="entry.project" :context="entry.context" />
       </li>
-    </ol>
+    </ul>
   </PageSection>
 </template>

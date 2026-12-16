@@ -72,11 +72,7 @@
 
 @layer components {
   .page-container {
-    @apply mx-auto w-full max-w-5xl px-4 sm:px-6 lg:px-8;
-  }
-
-  .eyebrow {
-    @apply font-mono text-xs uppercase tracking-[0.14em] text-fg-subtle;
+    @apply mx-auto w-full max-w-3xl px-4 sm:px-6;
   }
 
   /* A margem negativa anula o padding: a pontuação depois do destaque não fica afastada */

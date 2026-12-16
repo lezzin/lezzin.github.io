@@ -12,35 +12,22 @@ defineProps<{
 <template>
   <div>
     <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-      <h4 class="font-semibold">
+      <h4 class="font-medium">
         {{ role.title }}
-        <span
-          v-if="returned"
-          class="ml-1.5 inline-block rounded-sm bg-accent-soft px-1.5 py-0.5 align-middle font-mono text-[10px] font-medium uppercase leading-none tracking-wider text-accent-strong"
-        >
-          Retorno
-        </span>
+        <span v-if="returned" class="text-sm font-normal text-fg-subtle">(retorno)</span>
       </h4>
-      <p class="font-mono text-xs text-fg-subtle">{{ role.period }}</p>
+      <p class="text-sm text-fg-subtle">{{ role.period }}</p>
     </div>
 
     <p
-      class="mt-2 text-pretty leading-relaxed text-fg-muted"
+      class="mt-1.5 text-pretty leading-relaxed text-fg-muted"
       v-html="formatText(role.description)"
     />
 
-    <ul class="mt-3 space-y-2">
-      <li
-        v-for="(item, index) in role.bulletPoints"
-        :key="index"
-        class="flex gap-3 text-[15px] leading-relaxed text-fg-muted"
-      >
-        <span
-          aria-hidden="true"
-          class="mt-[11px] h-0.5 w-2.5 shrink-0 rounded-full bg-line-strong"
-        />
-        <span v-html="formatText(item)" />
-      </li>
+    <ul
+      class="mt-3 list-disc space-y-1.5 pl-5 text-[15px] leading-relaxed text-fg-muted marker:text-fg-subtle"
+    >
+      <li v-for="(item, index) in role.bulletPoints" :key="index" v-html="formatText(item)" />
     </ul>
   </div>
 </template>

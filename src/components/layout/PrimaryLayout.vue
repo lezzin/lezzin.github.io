@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
 import Header from './Header.vue'
-import { contactLinks } from '../../constants/contacts'
 import { profile } from '../../constants/profile'
 
 // O ano do build vai no HTML pré-renderizado e no primeiro render do navegador (iguais, sem
@@ -27,27 +26,9 @@ const footerText = computed(() => `© ${year.value} · Feito com Vue.js e Tailwi
     </main>
 
     <footer class="border-t border-line">
-      <div
-        class="page-container flex flex-col gap-6 py-10 sm:flex-row sm:items-center sm:justify-between"
-      >
-        <div>
-          <p class="font-handwritten text-2xl leading-none text-fg">{{ profile.name }}</p>
-          <p class="mt-2 text-xs text-fg-subtle">{{ footerText }}</p>
-        </div>
-
-        <ul class="-ml-2 flex items-center gap-1 sm:ml-0" aria-label="Contatos">
-          <li v-for="contact in contactLinks" :key="contact.id">
-            <a
-              :href="contact.href"
-              :target="contact.newTab ? '_blank' : undefined"
-              :rel="contact.newTab ? 'noopener noreferrer' : undefined"
-              :aria-label="contact.ariaLabel"
-              class="flex size-9 items-center justify-center rounded-md text-fg-muted transition-colors hover:bg-subtle hover:text-fg"
-            >
-              <component :is="contact.icon" aria-hidden="true" class="size-4" />
-            </a>
-          </li>
-        </ul>
+      <div class="page-container py-10">
+        <p class="font-handwritten text-2xl leading-none text-fg">{{ profile.name }}</p>
+        <p class="mt-2 text-xs text-fg-subtle">{{ footerText }}</p>
       </div>
     </footer>
   </div>

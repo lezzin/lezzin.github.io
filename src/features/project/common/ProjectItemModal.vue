@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import { ExternalLink, X } from 'lucide-vue-next'
+import { X } from 'lucide-vue-next'
 import Button from '../../../components/common/Button.vue'
 import { formatText } from '../../../utils/markdown'
 import { displayHost } from '../../../utils/url'
+import { inlineList } from '../../../utils/technologies'
 import type { Project } from '../../../types/project'
 
 const props = defineProps<{
@@ -87,12 +88,9 @@ onBeforeUnmount(() => {
         <div
           class="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-line bg-surface px-6 py-4"
         >
-          <div>
-            <p class="eyebrow">Estudo de caso</p>
-            <h2 id="project-modal-title" class="mt-1 text-lg font-semibold tracking-tight">
-              {{ project.name }}
-            </h2>
-          </div>
+          <h2 id="project-modal-title" class="pt-1 text-lg font-semibold tracking-tight">
+            {{ project.name }}
+          </h2>
 
           <button
             ref="closeButtonRef"
@@ -105,63 +103,42 @@ onBeforeUnmount(() => {
           </button>
         </div>
 
-        <div class="space-y-8 px-6 py-6">
+        <div class="space-y-6 px-6 py-6">
           <section>
-            <h3 class="eyebrow">Contexto</h3>
-            <p class="modal-text mt-2" v-html="formatText(project.summary)" />
+            <h3 class="modal-heading">Contexto</h3>
+            <p class="modal-text" v-html="formatText(project.summary)" />
           </section>
 
           <section>
-            <h3 class="eyebrow">Desafio</h3>
-            <p class="modal-text mt-2" v-html="formatText(project.problem)" />
+            <h3 class="modal-heading">Desafio</h3>
+            <p class="modal-text" v-html="formatText(project.problem)" />
           </section>
 
           <section>
-            <h3 class="eyebrow">Solução</h3>
-            <ul class="mt-3 space-y-2.5">
-              <li v-for="(item, index) in project.solution" :key="index" class="flex gap-3">
-                <span
-                  aria-hidden="true"
-                  class="mt-[11px] h-0.5 w-2.5 shrink-0 rounded-full bg-accent"
-                />
-                <span class="modal-text" v-html="formatText(item)" />
-              </li>
-            </ul>
-          </section>
-
-          <section class="rounded-lg bg-accent-soft p-5">
-            <h3 class="font-mono text-xs uppercase tracking-[0.14em] text-accent-strong">
-              Resultado
-            </h3>
-
-            <dl v-if="project.metrics?.length" class="mt-4 grid gap-4 sm:grid-cols-2">
-              <div
-                v-for="metric in project.metrics"
-                :key="metric.label"
-                class="flex flex-col-reverse"
-              >
-                <dt class="mt-0.5 text-xs text-accent-strong/80">{{ metric.label }}</dt>
-                <dd class="font-mono text-xl font-medium text-accent-strong">{{ metric.value }}</dd>
-              </div>
-            </dl>
-
-            <p
-              class="mt-4 text-[15px] font-medium leading-relaxed text-accent-strong"
-              v-html="formatText(project.outcome)"
-            />
-          </section>
-
-          <section>
-            <h3 class="eyebrow">Tecnologias</h3>
-            <ul class="mt-3 flex flex-wrap gap-1.5">
+            <h3 class="modal-heading">Solução</h3>
+            <ul class="modal-text list-disc space-y-1.5 pl-5 marker:text-fg-subtle">
               <li
-                v-for="technology in project.technologies"
-                :key="technology"
-                class="rounded-md border border-line px-2 py-0.5 font-mono text-xs text-fg-muted"
-              >
-                {{ technology }}
+                v-for="(item, index) in project.solution"
+                :key="index"
+                v-html="formatText(item)"
+              />
+            </ul>
+          </section>
+
+          <section>
+            <h3 class="modal-heading">Resultado</h3>
+            <ul v-if="project.metrics?.length" class="modal-text mb-2 space-y-1">
+              <li v-for="metric in project.metrics" :key="metric.label">
+                <strong class="font-semibold text-fg">{{ metric.value }}</strong>
+                {{ metric.label }}
               </li>
             </ul>
+            <p class="modal-text" v-html="formatText(project.outcome)" />
+          </section>
+
+          <section>
+            <h3 class="modal-heading">Tecnologias</h3>
+            <p class="modal-text">{{ inlineList(project.technologies) }}</p>
           </section>
 
           <Button
@@ -171,8 +148,7 @@ onBeforeUnmount(() => {
             target="_blank"
             rel="noopener noreferrer"
           >
-            <ExternalLink :size="16" aria-hidden="true" />
-            Visitar {{ displayHost(project.url) }}
+            Visitar {{ displayHost(project.url) }} ↗
           </Button>
         </div>
       </div>
@@ -181,6 +157,10 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped lang="postcss">
+.modal-heading {
+  @apply mb-1.5 text-sm font-semibold text-fg;
+}
+
 .modal-text {
   @apply text-pretty text-[15px] leading-relaxed text-fg-muted;
 }
