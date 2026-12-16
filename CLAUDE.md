@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-Personal portfolio (single-page site) built with Vue 3 (`<script setup>` SFCs) + TypeScript + Vite + Tailwind CSS 3. All user-facing content is in Brazilian Portuguese. Deployed to GitHub Pages.
+Personal portfolio (single-page site) built with Vue 3 (`<script setup>` SFCs) + TypeScript + Vite + Tailwind CSS 3. All user-facing content is in Brazilian Portuguese, and so is `README.md` (the visitor-facing doc), so keep README edits in Portuguese. Deployed to GitHub Pages.
 
 ## Commands
 
@@ -23,14 +23,14 @@ Deployment: pushing to `main` triggers `.github/workflows/deploy.yml` (Node 22, 
 - **Contact links** (`src/constants/contacts.ts`) feed both the Contact section and the footer.
 - **Inline markup in content strings**: text fields are rendered through `formatText` (`src/utils/markdown.ts`) via `v-html`. `**text**` becomes bold emerald text and `==text==` becomes a `<mark class="mark">` highlight. No other markdown is supported.
 - **Project modal**: a single `ProjectItemModal` is teleported to `body` from `App.vue`. Components open it via `inject(projectModalKey)` (`src/types/project-modal.ts`) and call `openProject(project)`. The modal moves focus to its close button, traps Tab and restores focus on close.
-- **Theme**: `useTheme` (`src/composables/useTheme.ts`) is module-level shared state that toggles the `dark` class on `<html>`. It follows the OS preference (live) until the visitor clicks the toggle; only then is the choice saved to `localStorage`. An inline script in `index.html` applies the same rule before first paint to avoid a light flash; keep the two in sync. Tailwind uses `darkMode: 'class'`, so styling uses `dark:` variants.
+- **Theme**: `useTheme` (`src/composables/useTheme.ts`) is module-level shared state that toggles the `dark` class on `<html>`. It follows the OS preference (live) until the visitor clicks the toggle; only then is the choice saved to `localStorage`. An inline script in `index.html` applies the same rule before first paint to avoid a light flash; keep the two in sync, including the shared `localStorage` key `'theme'`. Tailwind uses `darkMode: 'class'`, so styling uses `dark:` variants.
 - **Fonts**: self-hosted via `@fontsource-variable` (Epilogue = `font-sans`, Caveat = `font-handwritten`).
-- **Folders**: `src/components/` holds shared UI (`common/`, `layout/`, `icon/`). `src/features/<section>/` holds section-specific components.
+- **Folders**: `src/components/` holds shared UI (`common/`, `layout/`, `icon/`). `src/features/<section>/` holds section-specific components. `src/assets/fonts/Excalifont-Regular.woff2` and the flag icons `Br.vue`, `Es.vue` and `Us.vue` in `icon/` are not imported anywhere; they are leftovers, so don't assume the site has i18n.
 
 ## Gotchas
 
 - `index.html` has a strict Content-Security-Policy meta tag (only `self` plus counter.dev, the cookieless analytics). Google Tag Manager was removed on purpose to avoid needing an LGPD cookie banner; adding a cookie-based tracker means adding consent first. Any new external script, font, image host or API must be added to the CSP.
 - Heading levels: the hero name is the page's only `<h1>`, sections use `<h2>` (`SectionTitle`, or `Card` with `title-tag="h2"`). `Card` defaults to `<h3>`.
 - `vite.config.ts` splits chunks manually into `vendor-vue`, `vendor-icons` (lucide) and `vendor-libs`. The lucide check must come before the vue check, since its path also contains "vue". Recent work has targeted Lighthouse scores, so keep bundle size and asset weight in mind (for example, the profile image is in `public/` as 380/760 webp variants).
-- TypeScript is strict with `noUnusedLocals`/`noUnusedParameters`, so unused imports fail the build. The `lib` target predates ES2022, so methods like `Array.prototype.at` don't type-check.
+- TypeScript is strict with `noUnusedLocals`/`noUnusedParameters`, so unused imports fail the build. `tsconfig.app.json` doesn't set `lib`; it inherits a pre-ES2022 `lib` from `@vue/tsconfig/tsconfig.dom.json`, so methods like `Array.prototype.at` and `Object.hasOwn` fail type-checking (TS2550). Override `lib` in `tsconfig.app.json` to use them. This only limits type-checking: Vite builds with `target: 'es2022'`.
 - `public/og-image.png` (1200×630) is the social preview. Its text (name, role, stack) is baked into the image, so regenerate it if those change. `index.html` also holds a JSON-LD `Person` block with the job title, employer and profile links, and `public/sitemap.xml` has a `lastmod` date.
