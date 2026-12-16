@@ -20,8 +20,8 @@ export const experiences: Experience[] = [
         period: 'Abr 2025 – Fev 2026',
         description: 'Atuei no backend dos ==sistemas de crédito e faturamento==.',
         bulletPoints: [
-          '**Filas e mensageria:** **RabbitMQ** e **Redis** para dezenas de milhares de faturas por dia.',
-          '**Performance:** relatórios de **dezenas de minutos para segundos**.',
+          '**Filas e mensageria:** **RabbitMQ** e **Redis** para **40.000+ mensagens por dia**.',
+          '**Performance:** relatórios **95% mais rápidos**, de cerca de 40 minutos para menos de 2.',
           '**Microsserviços:** novos serviços em **NestJS** e legado em **CodeIgniter**.',
           '**Documentação:** APIs e fluxos documentados para acelerar novos devs.',
         ],
@@ -49,9 +49,9 @@ export const experiences: Experience[] = [
           '**Extensível:** novos canais sem alterar o fluxo de envio.',
           '**Confiável:** novas tentativas automáticas, sem envios duplicados.',
         ],
-        outcome: 'Dezenas de milhares de faturas por dia, sem intervenção manual.',
+        outcome: '40.000+ mensagens por dia, sem intervenção manual.',
         metrics: [
-          { value: '10 mil+', label: 'faturas enviadas por dia' },
+          { value: '40.000+', label: 'mensagens enviadas por dia' },
           { value: '4', label: 'canais: e-mail, push, SMS e WhatsApp' },
         ],
         technologies: ['Laravel 11', 'PostgreSQL', 'RabbitMQ', 'Redis', 'MinIO', 'Firebase'],
@@ -59,15 +59,15 @@ export const experiences: Experience[] = [
       {
         name: 'Relatórios Assíncronos',
         summary: 'API criada do zero que gera relatórios CSV pesados em segundo plano.',
-        problem: 'Relatórios levavam dezenas de minutos e travavam a tela.',
+        problem: 'Relatórios levavam cerca de 40 minutos e travavam a tela.',
         solution: [
           '**Fila por relatório:** workers isolados, com memória ajustada a cada um.',
           '**Streaming:** leitura por cursor, CSV compactado direto no storage.',
           '**Controle:** progresso, cancelamento e detecção de travamentos.',
         ],
-        outcome: 'De dezenas de minutos para segundos, sem travar a tela.',
+        outcome: 'De cerca de 40 minutos para menos de 2, sem travar a tela.',
         metrics: [
-          { value: 'Minutos → segundos', label: 'tempo de geração dos relatórios' },
+          { value: '95%', label: 'menos tempo de geração dos relatórios' },
           { value: '14', label: 'relatórios com fila dedicada' },
         ],
         technologies: ['Laravel 12', 'PostgreSQL', 'Redis', 'MinIO', 'Supervisor', 'Docker'],
@@ -81,9 +81,9 @@ export const experiences: Experience[] = [
           '**Templates sem deploy:** gerenciados por categoria e motivo.',
           '**Fallback:** SMS automático quando o WhatsApp falha.',
         ],
-        outcome: 'Canal único, com dezenas de milhares de envios por dia.',
+        outcome: 'Canal único, com 10.000+ mensagens por dia.',
         metrics: [
-          { value: '10 mil+', label: 'envios por dia' },
+          { value: '10.000+', label: 'mensagens por dia' },
           { value: '0', label: 'deploys para alterar um template' },
         ],
         technologies: ['NestJS', 'TypeScript', 'TypeORM', 'Redis', 'API OMNE'],

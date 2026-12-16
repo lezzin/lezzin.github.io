@@ -20,8 +20,8 @@ export const experiences: Experience[] = [
         period: 'Apr 2025 – Feb 2026',
         description: 'I worked on the backend of the ==credit and billing systems==.',
         bulletPoints: [
-          '**Queues and messaging:** **RabbitMQ** and **Redis** for tens of thousands of invoices a day.',
-          '**Performance:** reports from **tens of minutes down to seconds**.',
+          '**Queues and messaging:** **RabbitMQ** and **Redis** for **40,000+ messages a day**.',
+          '**Performance:** reports **95% faster**, from about 40 minutes to under 2.',
           '**Microservices:** new services in **NestJS** and legacy code in **CodeIgniter**.',
           '**Documentation:** documented APIs and flows to onboard new developers faster.',
         ],
@@ -50,9 +50,9 @@ export const experiences: Experience[] = [
           '**Extensible:** new channels without changing the delivery flow.',
           '**Reliable:** automatic retries, without duplicate deliveries.',
         ],
-        outcome: 'Tens of thousands of invoices a day, with no manual work.',
+        outcome: '40,000+ messages a day, with no manual work.',
         metrics: [
-          { value: '10k+', label: 'invoices sent per day' },
+          { value: '40,000+', label: 'messages sent per day' },
           { value: '4', label: 'channels: email, push, SMS and WhatsApp' },
         ],
         technologies: ['Laravel 11', 'PostgreSQL', 'RabbitMQ', 'Redis', 'MinIO', 'Firebase'],
@@ -60,15 +60,15 @@ export const experiences: Experience[] = [
       {
         name: 'Asynchronous reports',
         summary: 'API built from scratch that generates heavy CSV reports in the background.',
-        problem: 'Reports took tens of minutes and froze the screen.',
+        problem: 'Reports took about 40 minutes and froze the screen.',
         solution: [
           '**One queue per report:** isolated workers, with memory tuned to each report.',
           '**Streaming:** cursor-based reads, with compressed CSV written straight to storage.',
           '**Control:** progress, cancellation and stall detection.',
         ],
-        outcome: 'From tens of minutes to seconds, without freezing the screen.',
+        outcome: 'From about 40 minutes to under 2, without freezing the screen.',
         metrics: [
-          { value: 'Minutes → seconds', label: 'report generation time' },
+          { value: '95%', label: 'less report generation time' },
           { value: '14', label: 'reports with a dedicated queue' },
         ],
         technologies: ['Laravel 12', 'PostgreSQL', 'Redis', 'MinIO', 'Supervisor', 'Docker'],
@@ -82,9 +82,9 @@ export const experiences: Experience[] = [
           '**No-deploy templates:** managed by category and purpose.',
           '**Fallback:** automatic SMS when WhatsApp fails.',
         ],
-        outcome: 'A single channel, handling tens of thousands of messages a day.',
+        outcome: 'A single channel, handling 10,000+ messages a day.',
         metrics: [
-          { value: '10k+', label: 'messages per day' },
+          { value: '10,000+', label: 'messages per day' },
           { value: '0', label: 'deployments to change a template' },
         ],
         technologies: ['NestJS', 'TypeScript', 'TypeORM', 'Redis', 'API OMNE'],
