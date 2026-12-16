@@ -146,7 +146,6 @@ export const experiences: Experience[] = [
           '**Comunidade:** feed, seguidores, notificações e moderação.',
         ],
         outcome: 'Entregue e validado com o cliente, com vendas, doações e reembolsos.',
-        url: 'https://erupcaodasletras.com.br',
         technologies: ['CodeIgniter 4', 'PHP', 'MySQL', 'jQuery', 'Stripe Connect'],
       },
     ],
