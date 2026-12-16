@@ -4,12 +4,10 @@ import { Menu, X } from 'lucide-vue-next'
 import ThemeToggle from './ThemeToggle.vue'
 import NavItems from './NavItems.vue'
 
-defineProps<{
-  containerClass: string
-}>()
-
 const menuOpen = ref(false)
 const menuButtonRef = ref<HTMLButtonElement | null>(null)
+
+const scrolled = ref(false)
 
 const closeMenu = () => {
   menuOpen.value = false
@@ -22,8 +20,11 @@ const onKeydown = (e: KeyboardEvent) => {
   }
 }
 
-// Fecha o menu se a tela crescer para o layout com navegação inline.
-// Criado no onMounted porque o pré-render (Node) não tem window.
+const onScroll = () => {
+  scrolled.value = window.scrollY > 8
+}
+
+// Criado no onMounted: o pré-render (Node) não tem window
 let desktopQuery: MediaQueryList | null = null
 const onBreakpointChange = (e: MediaQueryListEvent) => {
   if (e.matches) closeMenu()
@@ -31,55 +32,58 @@ const onBreakpointChange = (e: MediaQueryListEvent) => {
 
 onMounted(() => {
   window.addEventListener('keydown', onKeydown)
+  window.addEventListener('scroll', onScroll, { passive: true })
+  onScroll()
   desktopQuery = window.matchMedia('(min-width: 768px)')
   desktopQuery.addEventListener('change', onBreakpointChange)
 })
 
 onBeforeUnmount(() => {
   window.removeEventListener('keydown', onKeydown)
+  window.removeEventListener('scroll', onScroll)
   desktopQuery?.removeEventListener('change', onBreakpointChange)
 })
 </script>
 
 <template>
   <header
-    class="fixed left-0 right-0 z-40 bg-white dark:bg-slate-950 border-b border-slate-200/70 dark:border-slate-800/70 transition-all duration-200"
+    class="fixed inset-x-0 top-0 z-40 border-b bg-canvas transition-colors duration-200"
+    :class="scrolled || menuOpen ? 'border-line' : 'border-transparent'"
   >
-    <div :class="[containerClass, 'w-full flex items-center justify-between py-3.5']">
+    <div class="page-container flex h-16 items-center justify-between gap-4">
       <a
         href="#"
-        class="font-handwritten text-2xl tracking-tight text-slate-900 dark:text-slate-100"
+        class="font-handwritten text-2xl leading-none tracking-tight text-fg"
+        aria-label="Início"
         @click="closeMenu"
       >
-        L<span class="text-emerald-500 dark:text-emerald-400">.</span>Adrian
+        L<span class="text-accent">.</span>Adrian
       </a>
 
-      <NavItems class="hidden md:flex" />
+      <div class="flex items-center gap-1">
+        <NavItems class="hidden md:block" />
 
-      <div class="flex items-center gap-2">
+        <span class="mx-2 hidden h-5 w-px bg-line md:block" aria-hidden="true" />
+
         <ThemeToggle />
 
         <button
           ref="menuButtonRef"
           type="button"
-          class="md:hidden flex items-center justify-center size-9 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-100 transition-colors"
+          class="flex size-9 items-center justify-center rounded-md text-fg-muted transition-colors hover:bg-subtle hover:text-fg md:hidden"
           :aria-label="menuOpen ? 'Fechar menu' : 'Abrir menu'"
           :aria-expanded="menuOpen"
           aria-controls="mobile-menu"
           @click="menuOpen = !menuOpen"
         >
-          <X v-if="menuOpen" :size="16" aria-hidden="true" />
-          <Menu v-else :size="16" aria-hidden="true" />
+          <X v-if="menuOpen" :size="18" aria-hidden="true" />
+          <Menu v-else :size="18" aria-hidden="true" />
         </button>
       </div>
     </div>
 
-    <div
-      v-show="menuOpen"
-      id="mobile-menu"
-      class="md:hidden border-t border-slate-200/70 dark:border-slate-800/70"
-    >
-      <NavItems :class="[containerClass, 'py-3']" orientation="vertical" @navigate="closeMenu" />
+    <div v-show="menuOpen" id="mobile-menu" class="border-t border-line md:hidden">
+      <NavItems class="page-container py-3" orientation="vertical" @navigate="closeMenu" />
     </div>
   </header>
 </template>

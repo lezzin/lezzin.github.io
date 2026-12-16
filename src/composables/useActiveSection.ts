@@ -1,15 +1,14 @@
 import { onBeforeUnmount, onMounted, readonly, ref } from 'vue'
-import { navItems } from '../constants/nav-items'
+import { sections } from '../constants/sections'
+import type { SectionId } from '../types/section'
 
-// Estado compartilhado: o menu desktop e o mobile usam o mesmo listener de scroll
-
-/** '#' é o topo da página, que é a seção #home */
-const sectionId = (href: string) => (href === '#' ? 'home' : href.slice(1))
+// Estado no módulo: o menu desktop e o mobile dividem um único listener de scroll.
+// Começa sem seção ativa, igual ao HTML pré-renderizado.
 
 /** A seção ativa é a última cujo topo já passou desta fração da altura da tela */
 const ACTIVATION_LINE = 0.3
 
-const activeHref = ref(navItems[0]!.href)
+const activeId = ref<SectionId | null>(null)
 let subscribers = 0
 let frame = 0
 
@@ -19,17 +18,17 @@ function update() {
 
   // No fim da página a última seção pode ser curta demais para alcançar a linha
   if (window.innerHeight + window.scrollY >= root.scrollHeight - 2) {
-    activeHref.value = navItems[navItems.length - 1]!.href
+    activeId.value = sections[sections.length - 1]!.id
     return
   }
 
   const line = window.innerHeight * ACTIVATION_LINE
-  let current = navItems[0]!.href
-  for (const item of navItems) {
-    const section = document.getElementById(sectionId(item.href))
-    if (section && section.getBoundingClientRect().top <= line) current = item.href
+  let current: SectionId | null = null
+  for (const section of sections) {
+    const element = document.getElementById(section.id)
+    if (element && element.getBoundingClientRect().top <= line) current = section.id
   }
-  activeHref.value = current
+  activeId.value = current
 }
 
 function schedule() {
@@ -52,5 +51,5 @@ export function useActiveSection() {
     frame = 0
   })
 
-  return readonly(activeHref)
+  return readonly(activeId)
 }

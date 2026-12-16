@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { navItems } from '../../constants/nav-items'
+import { sections } from '../../constants/sections'
 import { useActiveSection } from '../../composables/useActiveSection'
 
 withDefaults(
@@ -15,30 +15,28 @@ const emit = defineEmits<{
   (e: 'navigate'): void
 }>()
 
-const activeHref = useActiveSection()
+const activeId = useActiveSection()
 </script>
 
 <template>
-  <nav
-    class="flex gap-1"
-    :class="orientation === 'vertical' ? 'flex-col' : 'items-center'"
-    aria-label="Navegação principal"
-  >
-    <a
-      v-for="item in navItems"
-      :key="item.href"
-      :href="item.href"
-      class="text-sm font-medium px-3 rounded-lg transition-colors duration-150 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800"
-      :class="[
-        orientation === 'vertical' ? 'py-2.5' : 'py-1.5',
-        item.href === activeHref
-          ? 'text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-900/30'
-          : 'text-slate-500 dark:text-slate-400',
-      ]"
-      :aria-current="item.href === activeHref ? 'location' : undefined"
-      @click="emit('navigate')"
-    >
-      {{ item.name }}
-    </a>
+  <nav aria-label="Navegação principal">
+    <ul class="flex" :class="orientation === 'vertical' ? 'flex-col gap-1' : 'items-center gap-1'">
+      <li v-for="section in sections" :key="section.id">
+        <a
+          :href="`#${section.id}`"
+          :aria-current="section.id === activeId ? 'location' : undefined"
+          class="relative block rounded-md text-sm transition-colors duration-150"
+          :class="[
+            orientation === 'vertical'
+              ? 'px-3 py-2.5 aria-[current]:bg-subtle'
+              : 'px-3 py-2 after:absolute after:inset-x-3 after:-bottom-px after:h-px after:bg-accent after:opacity-0 after:transition-opacity aria-[current]:after:opacity-100',
+            section.id === activeId ? 'font-medium text-fg' : 'text-fg-muted hover:text-fg',
+          ]"
+          @click="emit('navigate')"
+        >
+          {{ section.navLabel }}
+        </a>
+      </li>
+    </ul>
   </nav>
 </template>

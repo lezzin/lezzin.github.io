@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import { computed, inject } from 'vue'
-import { ArrowUpRight, Calendar, FolderOpen } from 'lucide-vue-next'
+import { ArrowUpRight } from 'lucide-vue-next'
 import type { Experience } from '../../../types/experience'
 import { projectModalKey } from '../../../types/project-modal'
 import ExperienceRoleItem from './ExperienceRoleItem.vue'
 import { groupRolePeriods } from '../../../utils/period'
+import { inlineList, uniqueTechnologies } from '../../../utils/technologies'
 
 const props = defineProps<{
   experience: Experience
@@ -12,98 +13,85 @@ const props = defineProps<{
 
 const projectModal = inject(projectModalKey)
 
-const hasMultipleRoles = computed(() => props.experience.roles.length > 1)
-const currentRole = computed(() => props.experience.roles[0]!)
-
-// Períodos contínuos na empresa; mais de um quando a pessoa saiu e voltou
 const rolePeriods = computed(() => groupRolePeriods(props.experience.roles))
+const periodText = computed(() =>
+  inlineList(rolePeriods.value.segments.map((segment) => `${segment.start} – ${segment.end}`))
+)
+
+const isCurrent = computed(() => props.experience.roles[0]!.period.endsWith('Atual'))
+
+const subtitle = computed(() =>
+  props.experience.freelance
+    ? `Freelance · ${props.experience.location}`
+    : props.experience.location
+)
+
+const stack = computed(() => uniqueTechnologies(props.experience.projects ?? []))
 </script>
 
 <template>
-  <article
-    class="w-full bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden transition-all duration-200 hover:border-slate-300 dark:hover:border-slate-700"
-  >
-    <div class="h-1.5 bg-gradient-to-r from-emerald-400 via-emerald-500 to-teal-500" />
-
-    <div class="p-6 md:p-8">
-      <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-5">
-        <div>
-          <h3 class="text-xl font-bold text-slate-900 dark:text-slate-100 leading-tight mb-1">
-            {{ hasMultipleRoles ? experience.company : currentRole.title }}
-          </h3>
-          <p class="text-sm font-semibold text-emerald-600 dark:text-emerald-400">
-            <template v-if="hasMultipleRoles">
-              {{ experience.location }} · {{ experience.roles.length }} cargos
-            </template>
-            <template v-else>{{ experience.company }} · {{ experience.location }}</template>
-          </p>
-        </div>
-
-        <span
-          class="self-start inline-flex flex-wrap items-center gap-x-1.5 text-xs font-medium text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800/80 px-3 py-1 rounded-full"
-        >
-          <Calendar :size="12" aria-hidden="true" class="text-emerald-500" />
-          <template v-for="(segment, i) in rolePeriods.segments" :key="segment.start">
-            <span v-if="i > 0" aria-hidden="true">·</span>
-            <span class="whitespace-nowrap">{{ segment.start }} – {{ segment.end }}</span>
-          </template>
-        </span>
+  <article>
+    <header class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+      <div>
+        <h3 class="text-xl font-semibold tracking-tight">{{ experience.company }}</h3>
+        <p class="mt-1 text-sm text-fg-muted">{{ subtitle }}</p>
       </div>
+      <p v-if="experience.roles.length > 1" class="font-mono text-xs text-fg-subtle">
+        {{ periodText }}
+      </p>
+    </header>
 
-      <ol
-        v-if="hasMultipleRoles"
-        class="relative space-y-6 border-l-2 border-slate-200 dark:border-slate-800 pl-5 ml-1"
+    <ol class="mt-6 space-y-8 border-l border-line pl-6">
+      <li
+        v-for="(role, index) in experience.roles"
+        :key="`${role.title}-${role.period}`"
+        class="relative"
       >
-        <li v-for="(role, i) in experience.roles" :key="role.title" class="relative">
-          <span
-            class="absolute -left-[27px] top-1.5 size-3 rounded-full border-2 border-white dark:border-slate-900 bg-emerald-500"
-            aria-hidden="true"
-          />
-          <ExperienceRoleItem
-            :role="role"
-            show-heading
-            :returned="rolePeriods.returnedRoles.has(i)"
-          />
-        </li>
-      </ol>
+        <span
+          aria-hidden="true"
+          class="absolute -left-6 top-[7px] size-[9px] -translate-x-1/2 rounded-full ring-4 ring-canvas"
+          :class="index === 0 && isCurrent ? 'bg-accent' : 'bg-line-strong'"
+        />
+        <ExperienceRoleItem :role="role" :returned="rolePeriods.returnedRoles.has(index)" />
+      </li>
+    </ol>
 
-      <ExperienceRoleItem v-else :role="currentRole" />
+    <dl class="mt-8 space-y-4 pl-6">
+      <div
+        v-if="stack.length"
+        class="sm:grid sm:grid-cols-[5.5rem_minmax(0,1fr)] sm:items-baseline sm:gap-4"
+      >
+        <dt class="eyebrow">Stack</dt>
+        <dd class="mt-1 font-mono text-xs leading-relaxed text-fg-muted sm:mt-0">
+          {{ inlineList(stack) }}
+        </dd>
+      </div>
 
       <div
         v-if="experience.projects?.length"
-        class="mt-6 pt-5 border-t border-slate-100 dark:border-slate-800"
+        class="sm:grid sm:grid-cols-[5.5rem_minmax(0,1fr)] sm:items-baseline sm:gap-4"
       >
-        <div class="flex items-center gap-2 mb-3">
-          <FolderOpen
-            :size="13"
-            aria-hidden="true"
-            class="text-emerald-500 dark:text-emerald-400"
-          />
-          <p
-            class="text-xs font-bold uppercase tracking-widest text-emerald-600 dark:text-emerald-400"
-          >
-            Projetos
-          </p>
-        </div>
-
-        <ul class="flex flex-wrap gap-2">
-          <li v-for="project in experience.projects" :key="project.name">
-            <button
-              type="button"
-              class="group inline-flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-slate-700 px-3 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:border-emerald-300 dark:hover:border-emerald-700 hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
-              :aria-label="`Ler estudo de caso: ${project.name}`"
-              @click="projectModal?.openProject(project)"
-            >
-              {{ project.name }}
-              <ArrowUpRight
-                :size="13"
-                aria-hidden="true"
-                class="text-slate-400 group-hover:text-emerald-500 transition-colors"
-              />
-            </button>
-          </li>
-        </ul>
+        <dt class="eyebrow">Projetos</dt>
+        <dd class="mt-2 sm:mt-0">
+          <ul class="flex flex-wrap gap-2">
+            <li v-for="project in experience.projects" :key="project.name">
+              <button
+                type="button"
+                class="group inline-flex items-center gap-1 rounded-md border border-line px-2.5 py-1 text-sm text-fg transition-colors hover:border-line-strong hover:bg-subtle"
+                :aria-label="`Ler estudo de caso: ${project.name}`"
+                @click="projectModal?.openProject(project)"
+              >
+                {{ project.name }}
+                <ArrowUpRight
+                  :size="14"
+                  aria-hidden="true"
+                  class="text-fg-subtle transition-colors group-hover:text-accent"
+                />
+              </button>
+            </li>
+          </ul>
+        </dd>
       </div>
-    </div>
+    </dl>
   </article>
 </template>

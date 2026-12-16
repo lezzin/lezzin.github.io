@@ -93,6 +93,7 @@ export const experiences: Experience[] = [
   {
     company: 'Franquias Panda',
     location: 'Remoto',
+    freelance: true,
     roles: [
       {
         title: 'Desenvolvedor Fullstack Freelancer',
@@ -123,6 +124,7 @@ export const experiences: Experience[] = [
   {
     company: 'Erupção das Letras',
     location: 'Remoto',
+    freelance: true,
     roles: [
       {
         title: 'Desenvolvedor Fullstack Freelancer',

@@ -1,13 +1,16 @@
 <script setup lang="ts">
-import { inject } from 'vue'
-import { ArrowUpRight, Code2, ExternalLink } from 'lucide-vue-next'
+import { computed, inject } from 'vue'
+import { ArrowUpRight, ExternalLink } from 'lucide-vue-next'
 import type { Project } from '../../types/project'
 import { projectModalKey } from '../../types/project-modal'
 import { formatText } from '../../utils/markdown'
 import { displayHost } from '../../utils/url'
+import { inlineList } from '../../utils/technologies'
 
 const props = defineProps<{
   project: Project
+  context: string
+  number: number
 }>()
 
 const projectModal = inject(projectModalKey)
@@ -15,20 +18,28 @@ const projectModal = inject(projectModalKey)
 const openProject = () => {
   projectModal?.openProject(props.project)
 }
+
+const paddedNumber = computed(() => String(props.number).padStart(2, '0'))
 </script>
 
 <template>
   <article
-    class="group relative flex w-full flex-col rounded-xl border border-slate-200 bg-white p-5 text-left transition-all duration-200 hover:border-emerald-300 hover:shadow-md has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-emerald-500 has-[:focus-visible]:ring-offset-2 dark:border-slate-700 dark:bg-slate-800/50 dark:hover:border-emerald-700 dark:has-[:focus-visible]:ring-offset-slate-900"
+    class="group relative grid gap-x-6 rounded-sm py-7 has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-4 has-[:focus-visible]:outline-accent sm:grid-cols-[2rem_minmax(0,1fr)_1.25rem]"
   >
-    <div class="mb-3 flex w-full items-start justify-between gap-3">
+    <p aria-hidden="true" class="hidden pt-0.5 font-mono text-xs text-fg-subtle sm:block">
+      {{ paddedNumber }}
+    </p>
+
+    <div class="min-w-0">
+      <p class="eyebrow">{{ context }}</p>
+
       <h3
-        class="text-sm font-bold text-slate-900 transition-colors group-hover:text-emerald-600 dark:text-slate-100 dark:group-hover:text-emerald-400"
+        class="mt-2 text-lg font-semibold tracking-tight transition-colors group-hover:text-accent"
       >
-        <!-- O ::after estica o botão sobre o card inteiro, mantendo o título fora do botão -->
+        <!-- O ::after estica o botão sobre o item inteiro, mantendo o título fora do botão -->
         <button
           type="button"
-          class="text-left focus-visible:outline-none after:absolute after:inset-0 after:rounded-xl after:content-['']"
+          class="text-left after:absolute after:inset-0 after:content-[''] focus-visible:outline-none"
           :aria-label="`Ler estudo de caso: ${project.name}`"
           @click="openProject"
         >
@@ -36,57 +47,43 @@ const openProject = () => {
         </button>
       </h3>
 
-      <ArrowUpRight
-        :size="16"
-        aria-hidden="true"
-        class="shrink-0 text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-emerald-500"
+      <p
+        class="mt-2 text-pretty leading-relaxed text-fg-muted"
+        v-html="formatText(project.summary)"
       />
-    </div>
 
-    <p
-      class="mb-4 w-full text-sm leading-relaxed text-slate-600 dark:text-slate-400"
-      v-html="formatText(project.summary)"
-    />
+      <!-- dt antes de dd é a ordem válida; o flex-col-reverse só inverte a exibição -->
+      <dl v-if="project.metrics?.length" class="mt-5 flex flex-wrap gap-x-10 gap-y-4">
+        <div v-for="metric in project.metrics" :key="metric.label" class="flex flex-col-reverse">
+          <dt class="mt-0.5 text-xs text-fg-subtle">{{ metric.label }}</dt>
+          <dd class="font-mono text-lg font-medium">{{ metric.value }}</dd>
+        </div>
+      </dl>
 
-    <!-- z-10 coloca o link acima do botão esticado sobre o card -->
-    <a
-      v-if="project.url"
-      :href="project.url"
-      target="_blank"
-      rel="noopener noreferrer"
-      class="relative z-10 -mt-2 mb-4 inline-flex w-fit items-center gap-1.5 text-xs font-semibold text-emerald-700 hover:text-emerald-800 hover:underline underline-offset-4 dark:text-emerald-400 dark:hover:text-emerald-300"
-      :aria-label="`Abrir site do projeto ${project.name} (${displayHost(project.url)})`"
-    >
-      <ExternalLink :size="12" aria-hidden="true" />
-      {{ displayHost(project.url) }}
-    </a>
+      <div class="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2">
+        <p class="font-mono text-xs leading-relaxed text-fg-subtle">
+          <span class="sr-only">Tecnologias: </span>{{ inlineList(project.technologies) }}
+        </p>
 
-    <div class="mt-auto w-full border-t border-slate-100 pt-3 dark:border-slate-700/70">
-      <div class="flex flex-wrap items-center gap-1.5">
-        <Code2 :size="13" aria-hidden="true" class="shrink-0 text-emerald-500" />
-
-        <span
-          v-for="(technology, techIdx) in project.technologies"
-          :key="technology"
-          class="inline-flex rounded-md bg-slate-100 px-2 py-1 text-[10px] font-medium text-slate-600 dark:bg-slate-700/60 dark:text-slate-300"
-          :class="{
-            'max-sm:hidden': techIdx >= 3,
-            'hidden sm:inline-flex md:hidden': techIdx >= 5,
-          }"
+        <!-- z-10 coloca o link acima do botão esticado sobre o item -->
+        <a
+          v-if="project.url"
+          :href="project.url"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="relative z-10 inline-flex items-center gap-1.5 text-xs font-medium text-accent underline-offset-4 hover:underline"
+          :aria-label="`Abrir site do projeto ${project.name} (${displayHost(project.url)})`"
         >
-          {{ technology }}
-        </span>
-
-        <span v-if="project.technologies.length > 3" class="text-[10px] text-slate-400 sm:hidden">
-          +{{ project.technologies.length - 3 }}
-        </span>
-        <span
-          v-if="project.technologies.length > 5"
-          class="hidden text-[10px] text-slate-400 sm:inline-block"
-        >
-          +{{ project.technologies.length - 5 }}
-        </span>
+          <ExternalLink :size="12" aria-hidden="true" />
+          {{ displayHost(project.url) }}
+        </a>
       </div>
     </div>
+
+    <ArrowUpRight
+      :size="20"
+      aria-hidden="true"
+      class="mt-6 hidden text-fg-subtle transition-[color,transform] duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent sm:block"
+    />
   </article>
 </template>

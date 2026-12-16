@@ -1,29 +1,31 @@
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, provide, ref } from 'vue'
-import HeroSection from './features/hero/components/HeroSection.vue'
-import ExperienceSection from './features/experience/components/ExperienceSection.vue'
-import SkillsSection from './features/skills/components/SkillsSection.vue'
-import ProjectSection from './features/project/ProjectSection.vue'
+import { onBeforeUnmount, onMounted, provide, ref, type Component } from 'vue'
 import PrimaryLayout from './components/layout/PrimaryLayout.vue'
-import Divider from './components/common/Divider.vue'
-import ProjectItemModal from './features/project/common/ProjectItemModal.vue'
-import type { Project } from './types/project'
-import { projectModalKey } from './types/project-modal'
+import HeroSection from './features/hero/components/HeroSection.vue'
+import AboutSection from './features/about/components/AboutSection.vue'
+import ExperienceSection from './features/experience/components/ExperienceSection.vue'
+import ProjectSection from './features/project/ProjectSection.vue'
+import SkillsSection from './features/skills/components/SkillsSection.vue'
 import ContactSection from './features/contact/components/ContactSection.vue'
+import ProjectItemModal from './features/project/common/ProjectItemModal.vue'
+import { sections } from './constants/sections'
 import { experiences } from './constants/experiences'
+import type { Project } from './types/project'
+import type { SectionId } from './types/section'
+import { projectModalKey } from './types/project-modal'
 import { slugify } from './utils/slug'
 
-const sections = [
-  HeroSection,
-  ExperienceSection,
-  SkillsSection,
-  ProjectSection,
-  ContactSection,
-] as const
+const sectionComponents: Record<SectionId, Component> = {
+  about: AboutSection,
+  experience: ExperienceSection,
+  projects: ProjectSection,
+  skills: SkillsSection,
+  contact: ContactSection,
+}
 
 const selectedProject = ref<Project | null>(null)
 
-// Cada estudo de caso tem um link próprio: #projeto/<slug-do-nome>
+// O slug vem do nome do projeto: renomear um projeto quebra os links já compartilhados
 const HASH_PREFIX = '#projeto/'
 const projects = experiences.flatMap((experience) => experience.projects ?? [])
 const projectHash = (project: Project) => `${HASH_PREFIX}${slugify(project.name)}`
@@ -60,7 +62,6 @@ const hydrated = ref(false)
 onMounted(() => {
   hydrated.value = true
   syncFromHash()
-  // O "voltar"/"avançar" do navegador abre e fecha o modal
   window.addEventListener('popstate', syncFromHash)
 })
 
@@ -71,10 +72,8 @@ provide(projectModalKey, { openProject })
 
 <template>
   <PrimaryLayout>
-    <template v-for="(section, index) in sections" :key="index">
-      <component :is="section" />
-      <Divider v-if="index < sections.length - 1" />
-    </template>
+    <HeroSection />
+    <component :is="sectionComponents[section.id]" v-for="section in sections" :key="section.id" />
   </PrimaryLayout>
 
   <Teleport v-if="hydrated" to="body">

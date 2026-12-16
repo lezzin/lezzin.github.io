@@ -2,11 +2,8 @@
 @tailwind components;
 @tailwind utilities;
 
-/*
- * Caveat é usada só no logo ("L.Adrian") e no nome do rodapé, então o arquivo é um subset
- * com apenas esses caracteres (6,5 KB em vez de ~75 KB). Texto novo em font-handwritten
- * com outros caracteres cai na fonte cursive do sistema: gere o subset de novo.
- */
+/* Subset só com os caracteres do logo e do nome no rodapé. Texto novo em font-handwritten
+   com outros caracteres cai na fonte cursive do sistema: gere o subset de novo. */
 @font-face {
   font-family: 'Caveat';
   font-style: normal;
@@ -16,29 +13,84 @@
 }
 
 @layer base {
-  body {
-    @apply antialiased text-slate-900 dark:text-slate-100 bg-slate-50 dark:bg-slate-950;
+  /* Canais RGB soltos para o Tailwind aplicar opacidade (bg-accent/90).
+     fg-subtle não atinge 4.5:1 sobre subtle: nesse fundo, use fg-muted. */
+  :root {
+    --c-canvas: 250 250 249;
+    --c-surface: 255 255 255;
+    --c-subtle: 245 245 244;
+    --c-line: 231 229 228;
+    --c-line-strong: 214 211 209;
+    --c-fg: 28 25 23;
+    --c-fg-muted: 87 83 78;
+    --c-fg-subtle: 120 113 108;
+    --c-accent: 4 120 87;
+    --c-accent-fg: 255 255 255;
+    --c-accent-soft: 236 253 245;
+    --c-accent-strong: 6 78 59;
+    color-scheme: light;
+  }
 
-    font-family:
-      'Epilogue Variable',
-      system-ui,
-      -apple-system,
-      BlinkMacSystemFont,
-      'Segoe UI',
-      sans-serif;
+  .dark {
+    --c-canvas: 12 10 9;
+    --c-surface: 23 21 19;
+    --c-subtle: 33 30 28;
+    --c-line: 41 37 36;
+    --c-line-strong: 68 64 60;
+    --c-fg: 245 245 244;
+    --c-fg-muted: 168 162 158;
+    --c-fg-subtle: 138 131 126;
+    --c-accent: 52 211 153;
+    --c-accent-fg: 12 10 9;
+    --c-accent-soft: 2 44 34;
+    --c-accent-strong: 167 243 208;
+    color-scheme: dark;
   }
 
   html {
-    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
   }
 
-  html.dark {
-    color-scheme: dark;
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    @apply bg-canvas font-sans text-fg antialiased;
+  }
+
+  ::selection {
+    @apply bg-accent-soft text-accent-strong;
+  }
+
+  :focus-visible {
+    @apply rounded-sm outline outline-2 outline-offset-2 outline-accent;
   }
 }
 
 @layer components {
+  .page-container {
+    @apply mx-auto w-full max-w-5xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .eyebrow {
+    @apply font-mono text-xs uppercase tracking-[0.14em] text-fg-subtle;
+  }
+
+  /* A margem negativa anula o padding: a pontuação depois do destaque não fica afastada */
   .mark {
-    @apply bg-emerald-100 dark:bg-emerald-900/40 text-emerald-900 dark:text-emerald-200 px-1.5 py-0.5 rounded font-semibold;
+    @apply -mx-0.5 rounded-sm bg-accent-soft px-0.5 font-medium text-accent-strong box-decoration-clone;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

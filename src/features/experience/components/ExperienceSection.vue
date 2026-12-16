@@ -1,20 +1,17 @@
 <script setup lang="ts">
-import { Briefcase } from 'lucide-vue-next'
+import PageSection from '../../../components/layout/PageSection.vue'
 import ExperienceItem from './ExperienceItem.vue'
-import SectionTitle from '../../../components/common/SectionTitle.vue'
-import { experiences } from '../../../constants/experiences.ts'
+import { experiences } from '../../../constants/experiences'
 </script>
 
 <template>
-  <section id="experience" class="scroll-mt-20">
-    <SectionTitle title="Experiência profissional" :icon="Briefcase" />
-
-    <div class="flex flex-col gap-6">
+  <PageSection id="experience">
+    <div class="space-y-14 sm:space-y-16">
       <ExperienceItem
         v-for="(experience, index) in experiences"
         :key="`${experience.company}-${index}`"
         :experience="experience"
       />
     </div>
-  </section>
+  </PageSection>
 </template>

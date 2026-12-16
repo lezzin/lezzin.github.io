@@ -14,6 +14,8 @@ export interface ExperienceRole {
 export interface Experience {
   company: string
   location: string
+  /** Trabalho como freelancer; o cliente fica em company */
+  freelance?: boolean
   roles: ExperienceRole[]
   projects?: Project[]
 }

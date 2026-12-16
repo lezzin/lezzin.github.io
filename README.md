@@ -2,7 +2,7 @@
 
 Portfólio pessoal de desenvolvedor backend, publicado em **[lezzin.github.io](https://lezzin.github.io/)**.
 
-Página única com experiência profissional, habilidades, estudos de caso de projetos e contato, com tema claro e escuro.
+Página única com apresentação, experiência profissional, estudos de caso de projetos, habilidades e contato, com tema claro e escuro. O HTML é pré-renderizado no build, então o conteúdo aparece antes do JavaScript carregar.
 
 ## Stack
 
@@ -27,15 +27,17 @@ npm run format    # Prettier
 
 O texto do site fica em arquivos de dados, não nos componentes:
 
-| Conteúdo                        | Arquivo                        |
-| ------------------------------- | ------------------------------ |
-| Experiências, cargos e projetos | `src/constants/experiences.ts` |
-| Habilidades                     | `src/constants/skills.ts`      |
-| Links de contato                | `src/constants/contacts.ts`    |
-| Itens do menu                   | `src/constants/nav-items.ts`   |
+| Conteúdo                                                  | Arquivo                        |
+| --------------------------------------------------------- | ------------------------------ |
+| Nome, cidade, e-mail, frase do topo, texto "Sobre", stack | `src/constants/profile.ts`     |
+| Experiências, cargos e projetos                           | `src/constants/experiences.ts` |
+| Habilidades                                               | `src/constants/skills.ts`      |
+| Links de contato                                          | `src/constants/contacts.ts`    |
+| Seções: ordem, menu e títulos                             | `src/constants/sections.ts`    |
 
 - Cada experiência agrupa os cargos na mesma empresa (`roles`, do mais recente para o mais antigo) e os projetos feitos nela. A seção Projetos lista todos os projetos automaticamente.
-- Nos textos, `**texto**` vira destaque em negrito e `==texto==` vira marca-texto.
+- Nos textos, `**texto**` vira negrito e `==texto==` vira marca-texto.
+- Cores, tipografia e espaçamentos seguem um design system: as cores são tokens (variáveis CSS para tema claro e escuro) definidos em `src/assets/index.css` e expostos ao Tailwind em `tailwind.config.js`.
 
 ## Deploy
 
