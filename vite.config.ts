@@ -4,8 +4,8 @@ import vue from '@vitejs/plugin-vue'
 
 const INLINE_SCRIPT_HASHES = '__INLINE_SCRIPT_HASHES__'
 
-// Troca o placeholder da CSP em index.html pelo sha256 de cada <script> inline (sem atributos),
-// para a CSP não precisar de 'unsafe-inline'. O JSON-LD tem type e não é executado, então fica de fora.
+// Troca o placeholder da CSP em index.html pelo sha256 de cada <script> inline sem atributos,
+// dispensando 'unsafe-inline'. O JSON-LD tem type, não executa e fica de fora.
 function cspInlineScriptHashes(): Plugin {
   return {
     name: 'csp-inline-script-hashes',
@@ -25,7 +25,6 @@ function cspInlineScriptHashes(): Plugin {
   }
 }
 
-// https://vite.dev/config/
 export default defineConfig({
   plugins: [vue(), cspInlineScriptHashes()],
   define: {

@@ -2,7 +2,6 @@ import type { ExperienceRole } from '../types/experience'
 
 const MONTHS = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez']
 
-/** Converte 'Mmm AAAA' em um número de meses; 'Atual' vira Infinity */
 function toMonthIndex(value: string): number {
   if (value === 'Atual') return Infinity
   const [month, year] = value.split(' ')
@@ -15,10 +14,8 @@ export interface PeriodSegment {
 }
 
 /**
- * Agrupa os cargos (do mais recente para o mais antigo) em períodos contínuos na empresa.
- * Uma promoção começa no mesmo mês ou no mês seguinte ao fim do cargo anterior; um intervalo
- * maior significa que a pessoa saiu e voltou.
- * Retorna os períodos do mais antigo para o mais recente e os índices dos cargos de retorno.
+ * Recebe os cargos do mais recente para o mais antigo. Um cargo que começa até um mês depois
+ * do fim do anterior continua o mesmo período; um intervalo maior marca saída e retorno.
  */
 export function groupRolePeriods(roles: ExperienceRole[]) {
   const segments: PeriodSegment[] = []

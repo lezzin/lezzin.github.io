@@ -30,7 +30,6 @@ if (isBrowser) {
     document.documentElement.classList.toggle('dark', theme.value === 'dark')
   })
 
-  // Sem escolha salva, o site acompanha o sistema, inclusive com a página aberta
   systemQuery!.addEventListener('change', () => {
     if (!getSavedTheme()) theme.value = getSystemTheme()
   })

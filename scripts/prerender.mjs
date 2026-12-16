@@ -1,6 +1,5 @@
-// Pré-renderiza a página: injeta o HTML do app em dist/index.html, para o conteúdo
-// aparecer antes do JavaScript carregar. Roda no fim do `npm run build`, depois do build
-// do cliente (dist/) e do build SSR (dist-ssr/).
+// Injeta o HTML renderizado do app em dist/index.html. Roda no fim do `npm run build`,
+// depois do build do cliente (dist/) e do SSR (dist-ssr/).
 import { readFile, rm, writeFile } from 'node:fs/promises'
 
 const PLACEHOLDER = '<!--app-html-->'

@@ -10,7 +10,6 @@ export interface Project {
   solution: string[]
   outcome: string
   metrics?: Metric[]
-  /** Site do projeto em produção */
   url?: string
   technologies: string[]
 }
